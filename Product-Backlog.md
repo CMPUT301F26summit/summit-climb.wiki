@@ -30,23 +30,23 @@
 ## Campsite Owner
 | User Story Code | User Story Decription | Risk Level | Story Points |
 | :--- | :--- | :---: | :---: |
-| US 02.01.01 | As a campsite owner, I want to register my campsite with the app. |
-| US 02.01.02 | As a campsite owner, I want to provide campsite details including name, location, description (amenities), maximum occupancy, map location, optional image, and tags. |
-| US 02.01.03 | As a campsite owner, I want to update details about my campsite. |
-| US 02.01.04 | As a campsite owner, I want to view details of my campsite. |
-| US 02.02.01 | As a campsite owner, I want the system to generate a unique QR code that links to the campsite details. |
-| US 02.03.01 | As a campsite owner, I want to view a list of my campsites. |
-| US 02.04.01 | As a campsite owner, I want to list my campsite in a lottery for a certain period. |
-| US 02.04.02 | As a campsite owner, I want be able to list multiple campsites in a lottery for a certain period. |
-| US 02.04.03 | As a campsite owner, I want to set a registration period.|
-| US 02.04.04 | As a campsite owner, I want to set a booking period. |
-| US 02.04.05 | As a campsite owner, I want to set the number of lottery winners. |
-| US 02.04.06 | As a campsite owner, I want to update my campsite lottery listing. |
-| US 02.04.07 | As a campsite owner, I want to optionally set a capacity for my lottery waitlist. |
-| US 02.05.01 | As a campsite owner, I want the system to automatically draw winners after the registration period ends. |
-| US 02.06.01 | As a campsite owner, I want to view the currently booked dates for my campsite. |
-| US 02.07.01 | As a campsite owner, I want to view a list of active reservations. |
-| US 02.07.02 | As a campsite owner, I want to view a list of past reservations. |
+| US 02.01.01 | As a campsite owner, I want to register my campsite with the app. | medium | 5 |
+| US 02.01.02 | As a campsite owner, I want to provide campsite details including name, location, description (amenities), maximum occupancy, map location, optional image, and tags. | medium | 5 |
+| US 02.01.03 | As a campsite owner, I want to update details about my campsite. | low | 3 |
+| US 02.01.04 | As a campsite owner, I want to view details of my campsite. | low | 3 |
+| US 02.02.01 | As a campsite owner, I want the system to generate a unique QR code that links to the campsite details. | medium | 7 |
+| US 02.03.01 | As a campsite owner, I want to view a list of my campsites. | low | 4 |
+| US 02.04.01 | As a campsite owner, I want to list my campsite in a lottery for a certain period. | medium | 7 |
+| US 02.04.02 | As a campsite owner, I want be able to list multiple campsites in a lottery for a certain period. | medium | 5 |
+| US 02.04.03 | As a campsite owner, I want to set a registration period.| low | 4 |
+| US 02.04.04 | As a campsite owner, I want to set a booking period. | low | 4 |
+| US 02.04.05 | As a campsite owner, I want to set the number of lottery winners. | low | 3 |
+| US 02.04.06 | As a campsite owner, I want to update my campsite lottery listing. | low | 4 |
+| US 02.04.07 | As a campsite owner, I want to optionally set a capacity for my lottery waitlist. | medium | 5 |
+| US 02.05.01 | As a campsite owner, I want the system to automatically draw winners after the registration period ends. | medium | 5 |
+| US 02.06.01 | As a campsite owner, I want to view the currently booked dates for my campsite. | medium | 5 |
+| US 02.07.01 | As a campsite owner, I want to view a list of active reservations. | low | 4 |
+| US 02.07.02 | As a campsite owner, I want to view a list of past reservations. | medium | 5 |
 | US 02.07.03 | As a campsite owner, I want to view a list of cancelled reservations. |
 | US 02.08.01 | As a campsite owner, I want to reject a reservation. |
 | US 02.09.01 | As a campsite owner, I want to view a list of entrants who have joined the waitlist for my campsite lottery.|
