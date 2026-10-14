@@ -1,3 +1,10 @@
+# Product Backlog
+
+This page contains all the user stories planned to be added to "Summit" app. Implementations for user stories will be maintained in the issues tab. 
+
+We have assigned each user story based on risk-level (low-high), and our story points based on a scale from 1-10, based on complexity. This backlog is not final - expect the story points and risk levels to change as the project continues.
+
+***
 ## User
 | User Story Code | User Story Decription | Risk Level | Story Points |
 | :--- | :--- | :---: | :---: |
