@@ -1,31 +1,31 @@
 ## User
 | User Story Code | User Story Decription | Risk Level | Story Points |
 | :--- | :--- | :---: | :---: |
-| US 01.01.01 | I want to search for campsites. | Low | 2 |
-| US 01.01.02 | I want to filter campsites by location, date, and number of guests.| | |
-| US 01.01.03 | I want to see a list of campsites based on my filters. |
-| US 01.01.04 | I want to see campsite summary information including name, location, maximum occupancy, and rating |
-| US 01.01.06 | I want to see details of a campsite. |
-| US 01.02.01 | I want to join the waiting list for a campsite lottery. |
-| US 01.02.02 | I want to leave the waiting list for a campsite lottery. |
-| US 01.03.01 | I want to receive a notification when I win the campsite lottery. |
-| US 01.03.02 | I want to receive a notification when I lose the campsite lottery. |
-| US 01.04.01 | If I win the lottery, I want to see available dates that I can reserve the campsite for. |
-| US 01.04.02 | If I win a multiple campsite lottery, I want to choose which campsite to reserve and which dates I want. |
-| US 01.04.03 | If I win the lottery, I want to decline a reservation if I changed my mind or if none of the remaining dates work for me. |
-| US 01.05.01 | I want to receive confirmation of my campsite reservation. |
-| US 01.05.02 | I want to receive reservation by notification or downloadable CSV. |
-| US 01.06.01 | I want to view a list of my active reservations. |
-| US 01.06.02 | I want to view a list of my past reservations. |
-| US 01.07.01 | I want to cancel my campsite reservation. |
-| US 01.07.02 | I want to receive confirmation of my campsite cancellation by notification or downloadable CSV. |
-| US 01.07.03 | I want to update my personal information, such as name, email, and phone number, on my profile. |
-| US 01.08.01 | I want to delete my profile. |
-| US 01.09.01 | I want to be identified by my device, so that I do not have to use a username and password.|
-| US 01.10.01 | I want to opt out of receiving notifications. |
-| US 01.11.01 | I want to see the app policy and guidelines. |
-| US 01.12.01 | I want to view campsite details by scanning the promotional QR code. |
-| US 01.13.01 | I want to give a rating for a campsite. |
+| US 01.01.01 | I want to search for campsites. | Low | 1 |
+| US 01.01.02 | I want to filter campsites by location, date, and number of guests.| low | 2 |
+| US 01.01.03 | I want to see a list of campsites based on my filters. | low | 3 |
+| US 01.01.04 | I want to see campsite summary information including name, location, maximum occupancy, and rating | low | 3 |
+| US 01.01.06 | I want to see details of a campsite. | medium | 5 |
+| US 01.02.01 | I want to join the waiting list for a campsite lottery. | low | 2 |
+| US 01.02.02 | I want to leave the waiting list for a campsite lottery. | low | 2 |
+| US 01.03.01 | I want to receive a notification when I win the campsite lottery. | low | 3 |
+| US 01.03.02 | I want to receive a notification when I lose the campsite lottery. | low | 3 |
+| US 01.04.01 | If I win the lottery, I want to see available dates that I can reserve the campsite for. | low | 3 |
+| US 01.04.02 | If I win a multiple campsite lottery, I want to choose which campsite to reserve and which dates I want. | medium | 5 | 
+| US 01.04.03 | If I win the lottery, I want to decline a reservation if I changed my mind or if none of the remaining dates work for me. | low | 4 |
+| US 01.05.01 | I want to receive confirmation of my campsite reservation. | low | 4 |
+| US 01.05.02 | I want to receive reservation by notification or downloadable CSV. | medium | 6 |
+| US 01.06.01 | I want to view a list of my active reservations. | low | 3 |
+| US 01.06.02 | I want to view a list of my past reservations. | low | 3 |
+| US 01.07.01 | I want to cancel my campsite reservation. | low | 3 |
+| US 01.07.02 | I want to receive confirmation of my campsite cancellation by notification or downloadable CSV. | medium | 6 |
+| US 01.07.03 | I want to update my personal information, such as name, email, and phone number, on my profile. | low | 4 |
+| US 01.08.01 | I want to delete my profile. | medium | 5 |
+| US 01.09.01 | I want to be identified by my device, so that I do not have to use a username and password.| medium | 5 | 
+| US 01.10.01 | I want to opt out of receiving notifications. | low | 4 |
+| US 01.11.01 | I want to see the app policy and guidelines. | low | 4 |
+| US 01.12.01 | I want to view campsite details by scanning the promotional QR code. | High | 8 |
+| US 01.13.01 | I want to give a rating for a campsite. | medium | 5 |
 
 ## Campsite Owner
 | User Story Code | User Story Decription | Risk Level | Story Points |
