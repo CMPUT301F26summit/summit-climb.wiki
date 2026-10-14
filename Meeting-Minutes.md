@@ -1,4 +1,4 @@
-# Project Part 2 -- Preparation
+# Project Part 2 -- Preparation [2026‐10‐14]
 
 Present: Katelyn, Saba, Hussain, Kshitij, Noreen, Fenet
 
