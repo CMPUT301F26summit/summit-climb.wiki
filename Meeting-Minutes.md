@@ -10,6 +10,7 @@ We discussed how we wanted to split tasks for project pt. 2. As well as, we disc
 
 * Our main user interface will implement the core user stories.
 * Think of it like Facebook marketplace, each user will be stored automatically as an entree. Each entree can list a campsite and update accordingly. (Look on Figma if you are confused)
+https://www.figma.com/design/4BmvFvR6gpSFS6QZQUMDXx/Summit-app?node-id=0-1&p=f&t=ZJOAkyfDa3uKvBZq-0
 
 ### User 
 * Enter as many campsites as they choose. 
