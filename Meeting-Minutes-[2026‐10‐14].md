@@ -1,10 +1,31 @@
-Present: Everyone 
+# Project Part 2 -- Preparation
+
+Present: Katelyn, Saba, Hussain, Kshitij, Noreen, Fenet
+
+Absent: None
+***
+## Updates: 
+
+We discussed how we wanted to split tasks for project pt. 2. As well as, we discussed the overall structure of how we wanted to design our interface. 
+
+* Our main user interface will implement the core user stories.
+* Think of it like Facebook marketplace, each user will be stored automatically as an entree. Each entree can list a campsite and update accordingly. (Look on Figma if you are confused)
+
+### User 
+* Enter as many campsites as they choose. 
+* if they win multiple campsites, the can choose and cancel the others. 
+* Once chosen, they can pick their dates (timestamp is assigned as a tie breaker if another user chooses the same dates). 
+
+### Campsite owner
+* when they list their campsite, they can choose how many users can be selected, and the date range. 
 
 
+***
 |Action Item / Task | Assigned To (Owner) | Status |
-|
-Finish Backlog - Katelyn 
-Storyboard and User Interface Mock-up - Katelyn, Saba, Hussain 
-CRC Cards - Kshitij, Noreen, Fenet 
-
+| :--- | :--- | :---: |
+| Finish Backlog | Katelyn | In Progress |
+| User Interface | Saba | In progress |
+| Campsite Owner Interface | Hussain | In Progress | 
+| Admin Interface | Katelyn | In Progress | 
+| CRC Cards | Kshitij, Noreen, Fenet | In progress |
 
