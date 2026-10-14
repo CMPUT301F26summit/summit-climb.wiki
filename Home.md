@@ -1,4 +1,4 @@
-**Welcome to the summit-climb wiki!**
+## **Welcome to the summit-climb wiki!**
 
 # Team Members:
 Katelyn Ho - kmho
