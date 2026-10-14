@@ -4,7 +4,7 @@ Present: Katelyn, Saba, Hussain, Kshitij, Noreen, Fenet
 
 Absent: None
 ***
-## Updates: 
+## Updates/ Takeaways: 
 
 We discussed how we wanted to split tasks for project pt. 2. As well as, we discussed the overall structure of how we wanted to design our interface. 
 
