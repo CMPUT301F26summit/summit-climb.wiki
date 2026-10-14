@@ -1,6 +1,6 @@
 # **Welcome to the summit-climb wiki!**
 
-**Team Members:**
+### **Team Members:**
 Katelyn Ho - kmho
 Noreen Borbon - borbon-arch
 Fenet Anbesa - fanbesa
