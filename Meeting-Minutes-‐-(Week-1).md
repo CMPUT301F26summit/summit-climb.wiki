@@ -35,16 +35,16 @@ https://www.figma.com/design/4BmvFvR6gpSFS6QZQUMDXx/Summit-app?node-id=0-1&p=f&t
 
 # Project Part 2 -- Preparation [2026‐10‐16]
 
-Present: Katelyn
+Present: Katelyn, Hussain, Saba 
 
-Absent:
+Absent: Fenet, Kshitij, Noreen 
 ***
 ## Updates/ Takeaways: 
 
 ***
 |Action Item / Task | Assigned To (Owner) | Status |
 | :--- | :--- | :---: |
-| Finish Backlog | Katelyn | In Progress |
+| Finish Backlog | Katelyn | Finished |
 | User Interface | Saba | In progress |
 | Campsite Owner Interface | Hussain | In Progress | 
 | Admin Interface | Katelyn | In Progress | 
