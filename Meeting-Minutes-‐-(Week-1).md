@@ -40,6 +40,9 @@ Present: Katelyn, Hussain, Saba
 Absent: Fenet, Kshitij, Noreen 
 ***
 ## Updates/ Takeaways: 
+* Saba: created a login and sign up screen, developed the main page for users. 
+* Hussain: still working on campsite screen 
+* Katelyn: finished backlog, ordered in sprints, each sprint has issues assigned. (Update if needed)
 
 ***
 |Action Item / Task | Assigned To (Owner) | Status |
