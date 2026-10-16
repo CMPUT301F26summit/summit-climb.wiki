@@ -1,7 +1,7 @@
 # **Welcome to the summit-climb wiki!**
 
 ### **Team Members:**
-* Katelyn Ho - kmho
+* Katelyn Ho - K8nTech
 * Noreen Borbon - borbon-arch
 * Fenet Anbesa - fanbesa
 * Saba Karaman - sabakaraman-prog
