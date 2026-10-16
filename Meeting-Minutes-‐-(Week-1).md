@@ -43,6 +43,9 @@ Absent: Fenet, Kshitij, Noreen
 * Saba: created a login and sign up screen, developed the main page for users. 
 * Hussain: still working on campsite screen 
 * Katelyn: finished backlog, ordered in sprints, each sprint has issues assigned. (Update if needed)
+* Kshitji: finished USER CRC cards, just needs to add to wiki 
+* Fenet: still working 
+* Noreen: still working
 
 ***
 |Action Item / Task | Assigned To (Owner) | Status |
