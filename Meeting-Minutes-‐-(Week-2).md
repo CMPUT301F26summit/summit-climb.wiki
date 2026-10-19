@@ -13,7 +13,7 @@ Absent:
 | User Interface | Saba | In progress |
 | Campsite Owner Interface | Hussain | In Progress | 
 | Admin Interface | Katelyn | In Progress | 
-| User CRC Cards | Kshitij, Noreen, Fenet | In progress |
+| User CRC Cards | Kshitij | In progress |
 | Admin CRC Cards | Noreen | In progress |
 | CampOwner CRC Cards | Fenet | In progress |
 
