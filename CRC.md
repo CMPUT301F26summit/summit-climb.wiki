@@ -82,7 +82,7 @@
 ## MyLotteriesActivity
 | Responsibility | Collaborators |
 | -------- | -------- |
-| Displays the lotteries the entrant has joined, with status: waiting, won, or lost | EntrantLotteryController |
+| Displays the lotteries the entrant has joined, with status: pending, won, or lost | EntrantLotteryController |
 | For a won lottery, shows Reserve and Decline buttons | ReservationActivity, EntrantLotteryController |
 | Asks for confirmation before declining | EntrantLotteryController |
 
@@ -100,7 +100,6 @@
 | Displays the entrant's reservations in Active and Past tabs | ReservationController |
 | Shows each reservation's status, including ones rejected by the owner | Reservation |
 | Lets the entrant cancel an active reservation after a confirmation dialog | ReservationController |
-| Lets the entrant download a reservation or cancellation confirmation as CSV | ReservationController |
 
 ## NotificationsActivity
 | Responsibility | Collaborators |
