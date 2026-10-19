@@ -5,7 +5,7 @@ Present: Kshitij, Saba, Katelyn, Fenet
 Absent: Hussain, Noreen 
 ***
 ## Updates/ Takeaways: 
-- CRC cards are finished
+- User CRC cards are finished
 - main user interfaces are finished, just adding comments
 - Hussain is finishing up the storyboard
 
