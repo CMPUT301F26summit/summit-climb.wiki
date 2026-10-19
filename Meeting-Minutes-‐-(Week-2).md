@@ -20,7 +20,7 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Storyboard | Hussain | In progress |
 | Admin Interface | Katelyn | **Finished** |
 | User CRC Cards | Kshitij | **Finished** |
-| Admin CRC Cards | Noreen | **Finished** |
-| CampOwner CRC Cards | Fenet | **Finished** |
+| Admin CRC Cards | Noreen | In progress |
+| CampOwner CRC Cards | Fenet | In progress |
 
 ***
