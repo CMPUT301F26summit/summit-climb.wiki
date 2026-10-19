@@ -1,12 +1,10 @@
 # User
-# Campsite 
-# Lottery
-# WaitlistEntry 
-# Reservation
-# Notification(random selection, state changes) 
-# Repository interfaces (CampsiteRepository, etc.)
-# QRCodeService
-# LocationService
-# ImageService
-# CsvExporter
-# Main ViewModels/controllers (e.g. CampsiteSearchController, ProfileController)
+## User
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Knows its device-based user ID |  |
+| Knows the user's name, email, and phone number |  |
+| Knows the URL of the user's profile image |  |
+| Knows whether the user has opted out of notifications |  |
+| Knows its roles: entrant(default), campsite owner, admin |  |
+| Validates that name is not empty and email/phone are well-formed |  |
