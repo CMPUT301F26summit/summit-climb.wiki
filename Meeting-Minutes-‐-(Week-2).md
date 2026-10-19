@@ -15,10 +15,10 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 |Action Item / Task | Assigned To (Owner) | Status |
 | :--- | :--- | :---: |
 | Finish Backlog | Katelyn | Finished |
-| User Interface | Saba | In progress |
-| Campsite Owner Interface | Hussain | In progress | 
+| User Interface | Saba | Finished |
+| Campsite Owner Interface | Hussain | Finished| 
 | Storyboard | Hussain | In progress |
-| Admin Interface | Katelyn | In Progress | 
+| Admin Interface | Katelyn | Finished | 
 | User CRC Cards | Kshitij | Finished |
 | Admin CRC Cards | Noreen | Finished |
 | CampOwner CRC Cards | Fenet | Finished |
