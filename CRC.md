@@ -72,7 +72,7 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Displays full campsite details: images, description, amenities, price, rules, policy | CampsiteSearchController, Campsite |
 | Displays the campsite location on a map | LocationService |
 | Shows the active lottery's dates, or 'No active lottery' | Lottery |
-| Shows a Join Waitlist or Leave Waitlist button depending on the user's status | EntrantLotteryController |
+| Shows a Join/Leave Lottery button depending on the user's status | EntrantLotteryController |
 | Lets the entrant give a 1–5 star rating | CampsiteSearchController |
 
 ## QRScannerActivity
