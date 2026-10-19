@@ -1,6 +1,8 @@
 # CRC Cards for Summit-climb!
 https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2bsw0/edit
 
+# User
+# User
 ## User
 | Responsibility | Collaborators |
 | -------- | -------- |
@@ -115,14 +117,10 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Displays the user's name, email, phone, and profile image | ProfileController |
 | Lets the user edit name, email, and phone, and shows validation errors | ProfileController |
 | Lets the user upload or replace their profile image | ProfileController |
-| Opens the settings screen | SettingsActivity |
-
-## SettingsActivity
-| Responsibility | Collaborators |
-| -------- | -------- |
-| Displays a switch to turn notifications on or off | ProfileController |
+| Displays a switch to turn notifications on or off | |
 | Displays the app policy and guidelines | ProfileController |
-| Lets the user delete their profile after a confirmation dialog | ProfileController |
+| Lets the user delete their profile after a confirmation dialog | |
+
 
 ## EntrantLotteryController
 | Responsibility | Collaborators |
@@ -145,7 +143,6 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Provides the user's active and past reservations | ReservationRepository |
 | Cancels an active reservation and frees its dates | Reservation, ReservationRepository |
 | Sends a cancellation confirmation notification | Notification, NotificationRepository |
-| Exports a reservation or cancellation confirmation as CSV | CsvExporter |
 
 ## NotificationController
 | Responsibility | Collaborators |
@@ -153,12 +150,6 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Provides the current user's notifications, newest first | NotificationRepository |
 | Listens for new notifications in real time and updates the screen | NotificationRepository |
 | Marks a notification as read | Notification, NotificationRepository |
-
-## CsvExporter
-| Responsibility | Collaborators |
-| -------- | -------- |
-| Converts a reservation into CSV: campsite, dates, guests, price, and status | Reservation, Campsite |
-| Saves the CSV file to the device so the entrant can open or share it |  |
 
 ## ImageService
 | Responsibility | Collaborators |
