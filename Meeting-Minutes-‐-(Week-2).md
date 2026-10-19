@@ -9,6 +9,8 @@ Absent: Hussain, Noreen
 - main user interfaces are finished, just adding comments
 - Hussain is finishing up the storyboard
 
+https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2bsw0/edit (link to spreadsheet on CRC cards)
+
 ***
 |Action Item / Task | Assigned To (Owner) | Status |
 | :--- | :--- | :---: |
