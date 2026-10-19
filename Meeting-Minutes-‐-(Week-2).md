@@ -10,6 +10,7 @@ Absent: Hussain, Noreen
 - Hussain is finishing up the storyboard
 
 https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2bsw0/edit 
+
 (link to spreadsheet on CRC cards)
 
 ***
