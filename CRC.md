@@ -367,6 +367,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Shows each message's timestamp | OwnerNotificationController, Notification |
 | Shows whether a message was read | OwnerNotificationController, Notification |
 | Allows the owner to type and send messages | OwnerNotificationController |
+| Updates conversation when new messages arrive | OwnerNotificationController |
 
 ## OwnerNotificationController
 | Responsibility | Collaborators |
@@ -377,7 +378,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Sends a message from owner to entrant who has a reservation at the campsite  | Notification, NotificationRepository |
 | Marks entrant’s messages as read when the owner opens the conversation | Notification, NotificationRepository |
 | Sends a rejection notification to the entrant after a reservation is rejected | Notification, NotificationRepository |
-| Listens for new messages and updates messaging screen | NotificationRepository |
+| Listens for new messages | NotificationRepository |
 | Sends a notification to each waitlist entrant that can receive notifications | OwnerLotteryController, Notification, NotificationRepository  |
 
 ## OwnerReservationController
