@@ -156,6 +156,8 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Uploads a profile image to Firebase Storage and returns its URL | User, UserRepository |
 | Deletes a user's profile image when the image is replaced or the profile is deleted | UserRepository |
 | Loads an image from its URL for display |  |
+| Gets all uploaded images (campsite and profile) with who each belongs to | User, Campsite, AdminController |
+| Deletes any image and clears the link to it on its campsite or profile | User, Campsite, AdminController |
 
 ## UserRepository
 | Responsibility | Collaborators |
@@ -164,6 +166,8 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Gets the user for this device, or creates a new one on first launch | User |
 | Saves profile changes and the notification opt-out setting | User |
 | Deletes the user along with their waitlist entries and profile image | LotteryRepository, ImageService |
+| Gets all users | User, AdminController | 
+| Deletes any user | User, AdminController |
 
 ## CampsiteRepository
 | Responsibility | Collaborators |
@@ -172,6 +176,8 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Gets one campsite by its ID | Campsite |
 | Queries campsites by keyword, location, date, and number of guests | Campsite |
 | Saves a rating and updates the campsite's average rating in one transaction | Rating, Campsite |
+| Gets all campsites | Campsite, AdminController |
+| Deletes a campsite | Campsite, AdminController |
 
 ## LotteryRepository
 | Responsibility | Collaborators |
@@ -182,6 +188,7 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Removes a waitlist entry | WaitlistEntry |
 | Gets all waitlist entries for a user | WaitlistEntry |
 | Updates an entry's result (WON, LOST, DECLINED, RESERVED) | WaitlistEntry |
+| Gets and removes all lotteries and waitlist entries for a campsite | Lottery, WaitlistEntry, AdminController |
 
 ## ReservationRepository
 | Responsibility | Collaborators |
@@ -190,6 +197,7 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Saves a reservation in a transaction, only if every chosen date is still free | Reservation, Campsite |
 | Gets a user's reservations, split into active and past | Reservation |
 | Sets a reservation to CANCELLED and frees its dates | Reservation, Campsite |
+| Gets and removes all reservations for a campsite | Reservation, Campsite, AdminController |
 
 ## NotificationRepository
 | Responsibility | Collaborators |
@@ -198,6 +206,7 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Saves a notification for a recipient | Notification |
 | Gets a user's notifications newest first, and listens for new ones | Notification |
 | Marks a notification as read | Notification |
+| Gets all notifications, optionally filtered by type | Notification, AdminController |
 
 # Admin
 ## AdminController
