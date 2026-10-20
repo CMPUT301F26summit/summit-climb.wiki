@@ -233,13 +233,6 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Opens the lottery setup screen when lottery button is pressed | CreateLotteryActivity |
 | Opens the management options screen when manage button is pressed | ManageCampsiteActivity|
 
-## MapLocationPickerActivity
-| Responsibility | Collaborators |
-| -------- | -------- |
-| Displays a map with a pin at the campsite's current location | LocationService|
-| Lets the owner search for an address or drag the pin | LocationService |
-| Returns campsite address to the screen that opened it | RegisterCampsiteActivity, EditCampsiteActivity |
-
 ## RegisterCampsiteActivity
 | Responsibility | Collaborators |
 | -------- | -------- |
@@ -248,7 +241,8 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Allows the owner to set the price per night | OwnerCampsiteController |
 | Allows the owner to set the maximum occupancy | OwnerCampsiteController |
 | Allows the owner to select the available amenities | OwnerCampsiteController |
-| Lets the owner move the pin to set the campsite location | MapLocationPickerActivity |
+| Displays the map location with a pin and a move pin button | LocationService |
+| Lets the owner move the pin to set the campsite location | LocationService |
 | Lets the owner add tags | OwnerCampsiteController |
 | Lets the owner enter the rules and policies | OwnerCampsiteController |
 | Registers the campsite when the register button is pressed | OwnerCampsiteController |
@@ -257,7 +251,8 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Allows the owner to edit campsite details including name, location, price per night, max occupancy, description, amenities, tags, and rules and policies | OwnerCampsiteController, Campsite |
-| Displays the map location with a pin and a move pin button | MapLocationPickerActivity |
+| Displays the map location with a pin and a move pin button | Location Service|
+| Lets the owner move the pin to change campsite location | LocationService |
 | Saves the changes when the save button is pressed | OwnerCampsiteController |
 | Returns to campsite details after changes are saved | OwnerCampsiteDetailsActivity |
 
