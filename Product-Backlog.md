@@ -60,7 +60,6 @@ We have assigned each user story based on risk-level (low-high), and our story p
 | US 02.10.01 | As a campsite owner, I want to send notifications to entrants who have joined the waitlist for my campsite lottery.| medium | 5 |
 | US 02.10.02 | As a campsite owner, I want to view a list of all notifications I have sent.| low | 4 |
 | US 02.11.01 | As a campsite owner, I want entrants to confirm that they have read the campsite rules and policies before confirming their reservation.| low | 4 |
-| US 02.12.01 | As a campsite owner, I want to message a user who is reserving my campsite. | high | 9 |
 
 ## Admin
 | User Story Code | User Story Decription | Risk Level | Story Points |
@@ -75,3 +74,8 @@ We have assigned each user story based on risk-level (low-high), and our story p
 | US 03.08.01 | As an admin, I want to review logs of all notifications.| medium | 5 |
 | US 03.11.01 | As an admin, I should be able to be a campsite owner and/or entrant with my admin profile.| medium | 7 |
 | US 03.12.01 | As an admin, I want to review logs of all messages from campsite owners to entrants who reserved their campsite.| medium | 6 |
+
+## WOW - Use cases
+| User Story Code | User Story Decription | Risk Level | Story Points |
+| :--- | :--- | :---: | :---: |
+| US 02.12.01 | As a campsite owner, I want to message a user who is reserving my campsite. | high | 9 |
