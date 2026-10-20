@@ -1,4 +1,4 @@
-# Product Backlog
+# User Stories 
 
 This page contains all the user stories planned to be added to "Summit" app. Implementations for user stories will be maintained in the issues tab. 
 
