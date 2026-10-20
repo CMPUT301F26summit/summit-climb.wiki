@@ -4,7 +4,7 @@ This page contains all the user stories planned to be added to "Summit" app. Imp
 
 We have assigned each user story based on risk-level (low-high), and our story points based on a scale from 1-10, based on complexity. This backlog is not final - expect the story points and risk levels to change as the project continues.
 
-You can find our completed/in progress user stories here: [text](https://github.com/CMPUT301F26summit/summit-climb/issues)
+You can find our completed/in progress user stories here: [ClickHere!](https://github.com/CMPUT301F26summit/summit-climb/issues)
 ***
 ## User
 | User Story Code | User Story Decription | Risk Level | Story Points |
