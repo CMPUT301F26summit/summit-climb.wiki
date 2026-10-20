@@ -1,5 +1,5 @@
 # CRC Cards for Summit-climb!
-https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2bsw0/edit
+You can find our google spreadsheet version here: [Click Here!](https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2bsw0/edit)
 
 # User
 ## User
