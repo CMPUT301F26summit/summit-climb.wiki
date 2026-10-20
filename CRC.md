@@ -545,6 +545,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Show a campsite’s location on a map | Campsite |
 | Check whether a campsite is within a search area or radius | CampsiteSearchController |
 | Calculate distance between two points | Campsite |
+| Converts a moved pin position to an address | |
 
 # CampsiteSearchController
 | Responsibility | Collaborators |
