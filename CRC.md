@@ -260,7 +260,6 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Lets the owner save the QR code to their gallery | QRCodeService |
 | Lets the owner share the QR code through the device's share options | QRCodeService |
 
-
 ## QRCodeService 
 | Responsibility | Collaborators |
 | -------- | -------- |
@@ -348,6 +347,38 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Shows each message's timestamp | OwnerNotificationController, Notification |
 | Shows whether a message was read | OwnerNotificationController, Notification |
 | Allows the owner to type and send messages | OwnerNotificationController |
+
+## OwnerNotificationController
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Provides all notifications that an owner sent for a campsite including details: title, message, date | Notification, NotificationRepository |
+| Provides the conversation messages between an entrant and owner  with timestamps and read status | Notification, NotificationRepository |
+| Provides the entrant's name, campsite's name, and reservation dates | User, Campsite, Reservation |
+| Send a message from owner to entrant who has a reservation at the campsite  | Notification, NotificationRepository |
+| Marks entrant’s messages as read when the owner opens the conversation | Notification, NotificationRepository |
+| Sends a rejection notification to the entrant after a reservation is rejected | Notification, NotificationRepository |
+| Listen for new messages and updates messaging screen | NotificationsRepository |
+| Sends a notification to each waitlist entrant that can receive notifications | OwnerWaitlistController, Notification, NotificationRepository  |
+
+## OwnerWaitlistController
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Provides the waitlist of the campsite’s active lottery with each entrant’s initials, name, and waitlist join date  | Lottery, WaitlistEntry, User, LotteryRepository |
+| Provides the lottery status, draw date, the number of entrants, and waitlist capacity | Lottery, WaitlistEntry |
+| Provides the entrants that can receive a notification excluding users with notifications off | WaitlistEntry, User |
+
+
+## OwnerReservationController
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Rejects an active reservation by setting status to “Rejected” | Reservation, ReservationRepository |
+| Update booked dates if reservation is rejected | Reservation, ReservationRepository |
+| Provides a campsite’s booked dates for the calendar  | Campsite, Reservation, ReservationRepository |
+| Provides the status of each campsite reservation: Active, Past, and Cancelled | Reservation, ReservationRepository |
+| Provide the number of active reservations | ReservationRepository |
+| Provides reservation information including entrant initials and names, dates, length of stay, and number of guests | Reservation, User |
+| Provides information on whether a cancelled reservation was rejected by the owner or cancelled by the guest | Reservation |
+| Provides a reservation’s status, total price, and whether the entrant accepted the rules | Reservation, Campsite |
 
 # Admin
 ## AdminController
