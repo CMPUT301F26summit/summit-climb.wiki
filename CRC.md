@@ -215,18 +215,18 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the owner's campsites as a scrollable list | OwnerCampsiteController |
-| Displays each campsite's name, location, rating, capacity, cost | Campsite |
-| Show a lottery status badge to reflect lottery's state | Campsite, Lottery |
+| Displays each campsite's name, location, rating, capacity, cost | Campsite, OwnerCampsiteController |
+| Shows a lottery status badge to reflect lottery's state | Campsite, Lottery, OwnerCampsiteController |
 | Opens the campsite registration screen when add button is pressed | RegisterCampsiteActivity |
 | Opens the campsite's details when a campsite is tapped | OwnerCampsiteDetailsActivity |
 
-## OwnerCampsitesDetailsActivity
+## OwnerCampsiteDetailsActivity
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Shows campsite details: description, location, amenities, price, rating and availability | OwnerCampsiteController, Campsite |
 | Displays the promotional image for the campsite | OwnerCampsiteController, Campsite |
-| Shows a lottery status badge to reflect the state of the campsite's lottery | OwnerCampsiteController, Lottery |
-| Displays the active lottery's dates and waitlist size | OwnerCampsiteController, Lottery |
+| Shows a lottery status badge to reflect the state of the campsite's lottery | OwnerLotteryController, Lottery |
+| Displays the active lottery's dates and waitlist size | OwnerLotteryController, Lottery |
 | Displays an availability calendar with booked dates highlighted | OwnerReservationController |
 | Opens the campsite editing screen when edit button is pressed | EditCampsiteActivity |
 | Opens the lottery setup screen when lottery button is pressed | CreateLotteryActivity |
@@ -239,16 +239,37 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Lets the owner search for an address or drag the pin | LocationService |
 | Returns campsite address to the screen that opened it | RegisterCampsiteActivity, EditCampsiteActivity |
 
+## RegisterCampsiteActivity
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Allows the owner to add an optional promotional photo of the campsite | OwnerCampsiteController |
+| Allows the owner to enter the campsite name, town and province, and description | OwnerCampsiteController |
+| Allows the owner to set the price per night | OwnerCampsiteController |
+| Allows the owner to set the maximum occupancy | OwnerCampsiteController |
+| Allows the owner to select the available amenities | OwnerCampsiteController |
+| Lets the owner move the pin to set the campsite location | MapLocationPickerActivity |
+| Lets the owner add tags | OwnerCampsiteController |
+| Lets the owner enter the rules and policies | OwnerCampsiteController |
+| Registers the campsite when the register button is pressed | OwnerCampsiteController |
 
-## ManageCampusActivity
+## EditCampsiteActivity
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Allows the owner to edit campsite details including name, location, price per night, max occupancy, description, amenities, tags, and rules and policies | OwnerCampsiteController, Campsite |
+| Displays the map location with a pin and a move pin button | MapLocationPickerActivity |
+| Saves the changes when the save button is pressed | OwnerCampsiteController |
+| Returns to campsite details after changes are saved | OwnerCampsiteDetailsActivity |
+
+
+## ManageCampsiteActivity
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the campsite's name, city, and province | OwnerCampsiteController, Campsite |
-| Shows a lottery status badge to reflect the state of the campsite's lottery | OwnerCampsiteController, Lottery |
-| Shows the number of active reservations  | OwnerCampsiteController |
+| Shows a lottery status badge to reflect the state of the campsite's lottery | OwnerLotteryController, Lottery |
+| Shows the number of active reservations  | OwnerReservationController|
 | Opens the campsite's reservations (active, past, and cancelled) when reservations is tapped | OwnerReservationsActivity |
-| Displays the number of entrants in the lottery | OwnerCampsiteController |
-| Opens the lottery’s waitlist when Waitlist is tapped | WaitlistActivity |
+| Displays the number of entrants in the lottery | OwnerLotteryController|
+| Opens the lottery’s waitlist when waitlist is tapped | WaitlistActivity |
 | Opens the notifications screen when Sent Notifications is tapped | SentNotificationsActivity |
 | Opens the campsite’s QR code when QR Code is tapped | CampsiteQRCodeActivity |
 
@@ -270,30 +291,30 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 ## CreateLotteryActivity
 | Responsibility | Collaborators |
 | -------- | -------- |
-| Displays a scrollable list of lottery information | LotteryDetailsController, Campsite, Lottery |
-| Allows a campsite owner to select one of more of their campsites  | LotteryDetailsController |
-| Allows a campsite owner to choose registration period dates | LotteryDetailsController |
-| Allows a campsite owner to choose registration booking period | LotteryDetailsController |
-| Allows a campsite owner to set the max number of winners per campsite | LotteryDetailsController |
-| Allow campsite owners to limit waitlist and set max entrants | LotteryDetailsController |
-| Displays a message that winners are drawn automatically and waitlist entrants are notified | LotteryDetailsController, Lottery |
-| Returns to campsite details after list in lottery button is pressed | LotteryDetailsController, OwnerCampsiteDetailsActivity |
+| Displays a scrollable list of lottery information | OwnerLotteryController, Campsite, Lottery |
+| Allows a campsite owner to select one or more of their campsites  | OwnerLotteryController|
+| Allows a campsite owner to choose registration period dates | OwnerLotteryController|
+| Allows a campsite owner to choose registration booking period | OwnerLotteryController|
+| Allows a campsite owner to set the max number of winners per campsite | OwnerLotteryController|
+| Allows campsite owners to limit waitlist and set max entrants | OwnerLotteryController|
+| Displays a message that winners are drawn automatically and waitlist entrants are notified | OwnerLotteryController, Lottery |
+| Returns to campsite details after list lottery button is pressed | OwnerLotteryController, OwnerCampsiteDetailsActivity |
 
 ## WaitlistActivity
 | Responsibility | Collaborators |
 | -------- | -------- |
-| Displays the campsite's name | OwnerWaitlistController |
-| Displays the lottery status badge reflecting lottery's status | OwnerWaitlistController, Lottery |
-| Shows the number of entrants that have joined the wait list and waitlist capacity (if specified) | OwnerWaitlistController, Lottery |
-| Displays the date the winners are drawn | OwnerWaitlistController, Lottery |
-| Displays the entrants as a scrollable list | OwnerWaitlistController |
-| Show each entrant's initials, name, and waitlist join date | WaitlistEntry, User |
-| Lets the owner notify the entrants with the notify entrants button | NotifyEntrantsDialog |
+| Displays the campsite's name | OwnerLotteryController |
+| Displays the lottery status badge reflecting lottery's status | OwnerLotteryController, Lottery |
+| Shows the number of entrants that have joined the waitlist and waitlist capacity (if specified) | OwnerLotteryController, Lottery |
+| Displays the date the winners are drawn | OwnerLotteryController, Lottery |
+| Displays the entrants as a scrollable list | OwnerLotteryController|
+| Shows each entrant's initials, name, and waitlist join date | WaitlistEntry, User, OwnerLotteryController |
+| Lets the owner notify the entrants with the notify entrants button | NotifyEntrantsActivity |
 
 ## NotifyEntrantsActivity
 | Responsibility | Collaborators |
 | -------- | -------- |
-| Displays the number of notification recipients | OwnerWaitlistController |
+| Displays the number of notification recipients | OwnerLotteryController|
 | Lets the owner enter a notification title and message | OwnerNotificationController |
 | Lets the owner send the notification with notify button | OwnerNotificationController |
 | Returns to the waitlist when notification is sent or is dismissed | WaitlistActivity |
@@ -312,7 +333,7 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Displays the campsite's name and the number of active reservations | OwnerReservationController, Campsite |
 | Displays active, past, and cancelled reservations in separate tabs | OwnerReservationController |
 | Shows the reservations as a scrollable list | OwnerReservationController |
-| Shows each entrant's initials, name, dates, length of stay, and number of guests | Reservation, User |
+| Shows each entrant's initials, name, dates, length of stay, and number of guests | Reservation, User, OwnerReservationController |
 | Displays a badge for cancelled reservations: "Rejected by you" or "Cancelled by guest" | OwnerReservationController, Reservation  |
 | Opens a reservation's details when it is tapped | OwnerReservationDetailsActivity |
 | Allows campsite owner to reject an active reservation with the reject button | RejectReservationDialog |
@@ -333,9 +354,8 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Displays the campsite's name | OwnerReservationController, Campsite |
 | Displays the entrant's initials, name, and reservation status badge | OwnerReservationController, Reservation, User |
 | Displays reservation information: dates, length of stay, number of guests, total price | OwnerReservationController, Reservation, Campsite |
-| Displays the entrant's reservation status badge | OwnerReservationController, Reservation |
 | Shows whether the entrant accepted the campsite rules | OwnerReservationController, Reservation |
-| Opens conversation with entrant when message button is pressed | OwnerMessageActtivity |
+| Opens conversation with entrant when message button is pressed | OwnerMessageActivity|
 | Lets the owner reject the reservation with the reject button | RejectReservationDialog |
 
 ## OwnerMessageActivity
@@ -352,33 +372,49 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Provides all notifications that an owner sent for a campsite including details: title, message, date | Notification, NotificationRepository |
-| Provides the conversation messages between an entrant and owner  with timestamps and read status | Notification, NotificationRepository |
+| Provides the conversation messages between an entrant and owner with timestamps and read status | Notification, NotificationRepository |
 | Provides the entrant's name, campsite's name, and reservation dates | User, Campsite, Reservation |
-| Send a message from owner to entrant who has a reservation at the campsite  | Notification, NotificationRepository |
+| Sends a message from owner to entrant who has a reservation at the campsite  | Notification, NotificationRepository |
 | Marks entrant’s messages as read when the owner opens the conversation | Notification, NotificationRepository |
 | Sends a rejection notification to the entrant after a reservation is rejected | Notification, NotificationRepository |
-| Listen for new messages and updates messaging screen | NotificationsRepository |
-| Sends a notification to each waitlist entrant that can receive notifications | OwnerWaitlistController, Notification, NotificationRepository  |
-
-## OwnerWaitlistController
-| Responsibility | Collaborators |
-| -------- | -------- |
-| Provides the waitlist of the campsite’s active lottery with each entrant’s initials, name, and waitlist join date  | Lottery, WaitlistEntry, User, LotteryRepository |
-| Provides the lottery status, draw date, the number of entrants, and waitlist capacity | Lottery, WaitlistEntry |
-| Provides the entrants that can receive a notification excluding users with notifications off | WaitlistEntry, User |
-
+| Listens for new messages and updates messaging screen | NotificationRepository |
+| Sends a notification to each waitlist entrant that can receive notifications | OwnerLotteryController, Notification, NotificationRepository  |
 
 ## OwnerReservationController
 | Responsibility | Collaborators |
 | -------- | -------- |
-| Rejects an active reservation by setting status to “Rejected” | Reservation, ReservationRepository |
-| Update booked dates if reservation is rejected | Reservation, ReservationRepository |
+| Rejects an active reservation by setting status to REJECTED | Reservation, ReservationRepository |
+| Updates booked dates if reservation is rejected | Reservation, ReservationRepository |
 | Provides a campsite’s booked dates for the calendar  | Campsite, Reservation, ReservationRepository |
 | Provides the status of each campsite reservation: Active, Past, and Cancelled | Reservation, ReservationRepository |
-| Provide the number of active reservations | ReservationRepository |
+| Provides the number of active reservations | ReservationRepository |
 | Provides reservation information including entrant initials and names, dates, length of stay, and number of guests | Reservation, User |
 | Provides information on whether a cancelled reservation was rejected by the owner or cancelled by the guest | Reservation |
 | Provides a reservation’s status, total price, and whether the entrant accepted the rules | Reservation, Campsite |
+
+## OwnerLotteryController
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Checks that the current user owns the campsites in a lottery | Lottery, Campsite, User |
+| Validates the lottery details to ensure that all fields are completed and follow content requirements | Lottery |
+| Creates a lottery and links it to the campsites selected by the owner | Lottery, Campsite, LotteryRepository |
+| Saves changes to a lottery’s details unless registration has closed | Lottery, LotteryRepository |
+| Provides the owner’s approved campsites that can be used in a new lottery | Campsite, CampsiteRepository |
+| Provides the waitlist of the campsite’s lottery with each entrant’s initials, name, and waitlist join date | Lottery, WaitlistEntry, User, LotteryRepository |
+| Provides the lottery status, draw date, number of entrants, and waitlist capacity | Lottery, WaitlistEntry, LotteryRepository |
+
+## OwnerCampsiteController
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Checks that the current user owns a campsite before accessing campsite information| Campsite, User |
+| Validates that campsite information is filled in and follows the correct format | Campsite, LocationService |
+| Saves edits to an owner's campsite | Campsite, CampsiteRepository |
+| Replaces campsite's promotional image | ImageService, Campsite |
+| Updates campsite map location | LocationService, Campsite |
+| Registers a new campsite | Campsite, CampsiteRepository |
+| Provides the owner’s campsites as a list with name, location, rating, capacity, cost, and lottery status | Campsite, CampsiteRepository, Lottery, LotteryRepository |
+| Provides the campsite’s QR code image, name, and ID | Campsite, QRCodeService |
+| Provides details of each campsite including description, location, amenities, price, rating, and promotional image | Campsite, CampsiteRepository |
 
 # Admin
 ## AdminController
