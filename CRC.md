@@ -345,7 +345,7 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Displays entrant's name | OwnerNotificationController, User |
 | Displays the campsite's name and reservation dates | OwnerNotificationController, Reservation, Campsite |
 | Displays the conversation as a scrollable list with oldest messages first | OwnerNotificationController, Notification |
-| Shows each message's timestampe | OwnerNotificationController, Notification |
+| Shows each message's timestamp | OwnerNotificationController, Notification |
 | Shows whether a message was read | OwnerNotificationController, Notification |
 | Allows the owner to type and send messages | OwnerNotificationController |
 
