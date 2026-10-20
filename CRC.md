@@ -198,3 +198,106 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Saves a notification for a recipient | Notification |
 | Gets a user's notifications newest first, and listens for new ones | Notification |
 | Marks a notification as read | Notification |
+
+# Admin
+## AdminController
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Checks that the current user has the admin role | User |
+| Provides all campsites, profiles, and uploaded images for browsing | CampsiteRepository, UserRepository, ImageService |
+| Removes a campsite and cleans up its lotteries, waitlist entries, reservations, and images | CampsiteRepository, LotteryRepository, ReservationRepository, ImageService |
+| Removes a profile along with its waitlist entries and profile image | UserRepository, ImageService |
+| Removes a campsite owner, along with their campsites | UserRepository, CampsiteRepository |
+| Removes an image and clears the link to it on its campsite or profile | ImageService, Campsite, User |
+| Notifies the entrants whose reservation or lottery was removed | Notification, NotificationRepository |
+| Provides all notifications, and only owner-to-entrant messages when filtered | Notification, NotificationRepository |
+| Lets an admin use the app as an owner or entrant | User |
+
+## AdminDashboardActivity
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Shows the admin home screen with links to browse campsites, profiles, images, and logs | AdminController |
+| Only opens if the current user is an admin | AdminController |
+| Lets the admin switch to acting as an entrant or campsite owner with the same profile | MainActivity, AdminController |
+
+## AdminCampsitesActivity
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Displays all campsites as a scrollable list | AdminController |
+| Opens a campsite’s details when tapped | CampsiteDetailsActivity |
+| Lets the admin remove a campsite after a confirmation dialog | AdminController |
+| Shows success or an error after removing | AdminController |
+
+## AdminProfilesActivity
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Displays all profiles as a scrollable list, showing each user’s role | AdminController |
+| Lets the admin remove a profile after a confirmation dialog | AdminController |
+| Lets the admin remove a campsite owner who breaks the app policy, after a confirmation dialog | AdminController |
+
+## AdminImagesActivity
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Displays all uploaded images (campsite or profile) and who each belongs to | AdminController, ImageService |
+| Lets the admin remove an image after a confirmation dialog | AdminController |
+
+## AdminLogsActivity
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Displays the log of all notifications, newest first | AdminController |
+| Lets the admin filter the log to only messages from owners to entrants who reserved | AdminController |
+
+# Notification
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Knows who sent it, who receives it, what it says, and when it was sent | User |
+| Knows its kind (whether it’s a lottery result, reservation update, owner message), so it can be filtered | |
+| Knows whether it has been read | |
+| Is created when something changes (lottery win or loss, reservation being confirmed, etc.) | Lottery, Reservation |
+| Is not delivered if the recipient has turned off notifications | User |
+| Can be saved as a CSV file for confirmations | CsvExporter |
+| Can be listed in full, or only owner-to-entrant messages, for admin review | NotificationRepository |
+
+# Lottery 
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Keep the lottery details: which campsite(s), signup period, booking period, number of winners | Campsite |
+| Let the owner change the lottery details | LotteryRepository |
+| Keep track of what stage the lottery is in | LotteryRepository |
+| Let an entrant join the waitlist, if the lottery is open and not full | WaitlistEntry, User |
+| Let an entrant leave the waitlist | WaitlistEntry |
+| Pick the winners at random when signup ends | WaitlistEntry|
+| Record who won and who lost, and tell them | WaitlistEntry, Notification |
+| Show winners the dates they can book, and the campsite choices if there are several | Campsite, Reservation |
+| Let a winner decline, and end the lottery when the booking period is over | Reservation, WaitlistEntry |
+| Give the owner the list of people on the waitlist | WaitlistEntry, User |
+| Be closed or removed when its campsite or owner is removed | AdminController, CampsiteRepository |
+
+# LocationService
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Attach a map location to a campsite | Campsite |
+| Show a campsite’s location on a map | Campsite |
+| Check whether a campsite is within a search area or radius | CampsiteSearchController |
+| Calculate distance between two points | Campsite |
+
+# CampsiteSearchController
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Search campsites | CampsiteRepository|
+| Filter by location, date, and number of guests | CampsiteRepository, LocationService |
+| Provide the filtered list with summary info including name, location, maximum occupancy, and rating | Campsite |
+| Provide campsite details, including from a scanned QR code | Campsite, QRCodeService |
+| Join an active lottery from the details screen | Lottery |
+| Save a rating for a campsite | Campsite, CampsiteRepository |
+
+# ProfileController
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Update name, email, and phone | User, UserRepository |
+| Identify the user by device, with no username or password | User, UserRepository |
+| Upload or replace the profile image | ImageService |
+| Delete the profile | UserRepository, ImageService |
+| Save the notification opt-out setting | User|
+| Show the app policy and guidelines | |
+
