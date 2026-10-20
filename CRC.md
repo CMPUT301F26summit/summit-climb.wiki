@@ -349,7 +349,6 @@ https://docs.google.com/spreadsheets/d/1TlWUxr2fBvSS8JHyinzfO0rIm04t_aVtP9eRDK2b
 | Shows whether a message was read | OwnerNotificationController, Notification |
 | Allows the owner to type and send messages | OwnerNotificationController |
 
-
 # Admin
 ## AdminController
 | Responsibility | Collaborators |
