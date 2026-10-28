@@ -1,4 +1,4 @@
-# Project Part 3 -- Stand Up[2026‐10‐26]
+# Project Part 3 -- Stand Up [2026‐10‐26]
 
 Present: Kshitij, Saba, Fenet, Noreen, Hussain
 
