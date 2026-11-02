@@ -16,7 +16,8 @@ Moving further...
 
 If you are finished a class, make your UML diagram after (it will save time) 
 Figma for the UML Diagrams here: 
+[UML Diagram Canvas](https://www.figma.com/make/ldMSBjPxj9ltYf0ysibyy6/Blank-UML-Diagram-Canvas?t=VPTbQcojYl6AyWC3-0)
 
 Spreadsheet here: 
-https://docs.google.com/spreadsheets/d/1URjEivTNeZsw9Ggq79D4o2b878xinMcrE28JqcQIUrI/edit?gid=1533401333#gid=1533401333 
+[Classes Spreadsheet](https://docs.google.com/spreadsheets/d/1URjEivTNeZsw9Ggq79D4o2b878xinMcrE28JqcQIUrI/edit?gid=1533401333#gid=1533401333)
 ***
