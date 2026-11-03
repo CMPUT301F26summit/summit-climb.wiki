@@ -512,7 +512,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Has a filter for users or campsites | AdminController |
 | Opens one notification to show the notification sent, the user, and the campsite they won | AdminController |
 
-# Notification
+# Notifications
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Knows who sent it, who receives it, what it says, and when it was sent | User |
@@ -521,6 +521,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Is created when something changes (lottery win or loss, reservation being confirmed, etc.) | Lottery, Reservation |
 | Is not delivered if the recipient has turned off notifications | User |
 | Can be listed in full, or only owner-to-entrant messages, for admin review | NotificationRepository |
+| Knows which campsite and which lottery or reservation it is about | Campsite
 
 # Lottery 
 | Responsibility | Collaborators |
