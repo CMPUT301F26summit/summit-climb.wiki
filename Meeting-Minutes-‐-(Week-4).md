@@ -25,19 +25,20 @@ Spreadsheet here:
 
 # Project Part 3 -- [2026‐11‐04]
 
-Present: 
+Present: saba, 
 
 Absent:
 ***
 ## Updates/ Takeaways: 
-- Saba: 
-- Hussain:  
-- Kshitij:
-- Fenet:
-- Noreen:
-- Katelyn:
+- Saba: update ui for owner resv. screen
+- Hussain: done lottery draw service, finished other half of lottery repo
+- Kshitij: done with files and screen, except for test, code for entrant lottery controller, needs to add 
+- Fenet: almost done campsite controller, made testing for past files
+- Noreen: finished manage screens 
+- Katelyn: done owner campsite details and campsite, work on remaining, make tests
 
 Moving further... 
 
+you cannot make any prs that might merge into main, i made a ruleset for our project, if you have made one, it should be blocked but you can convert back into a draft. 
 
 ***
