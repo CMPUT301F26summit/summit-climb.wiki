@@ -21,3 +21,23 @@ Figma for the UML Diagrams here:
 Spreadsheet here: 
 [Classes Spreadsheet](https://docs.google.com/spreadsheets/d/1URjEivTNeZsw9Ggq79D4o2b878xinMcrE28JqcQIUrI/edit?gid=1533401333#gid=1533401333)
 ***
+***
+
+# Project Part 3 -- [2026‐11‐04]
+
+Present: 
+
+Absent:
+***
+## Updates/ Takeaways: 
+- Saba: 
+- Hussain:  
+- Kshitij:
+- Fenet:
+- Noreen:
+- Katelyn:
+
+Moving further... 
+
+
+***
