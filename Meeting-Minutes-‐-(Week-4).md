@@ -39,6 +39,6 @@ Absent: noreen
 
 Moving further... 
 
-you cannot make any prs that might merge into main, i made a ruleset for our project, if you have made one, it should be blocked but you can convert back into a draft. 
+you cannot make any prs that might merge into main, katelyn made a ruleset for our project, if you have made one, it should be blocked but you can convert back into a draft. 
 
 ***
