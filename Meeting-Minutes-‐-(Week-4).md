@@ -25,9 +25,9 @@ Spreadsheet here:
 
 # Project Part 3 -- [2026‐11‐04]
 
-Present: saba, 
+Present: saba, hussain, fenet, kshitij, katelyn
 
-Absent:
+Absent: noreen
 ***
 ## Updates/ Takeaways: 
 - Saba: update ui for owner resv. screen
