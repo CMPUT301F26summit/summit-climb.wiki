@@ -56,7 +56,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Responsibility | Collaborators |
 | -------- | -------- |
 | On app launch, identifies the user by device and loads,creates or blocks based on their profile | ProfileController |
-| Provides bottom navigation: Browse, My Lotteries, Reservations, Notifications, Profile | CampsiteListActivity, MyLotteriesActivity, MyReservationsActivity, NotificationsActivity, ProfileActivity |
+| Provides bottom navigation: Browse, My Lotteries, Reservations, Notifications, Profile | CampsiteListActivity, MyLotteriesActivity, MyReservationsActivity, NotificationsScreen, ProfileActivity |
 | Asks admin users for the admin key before opening the admin screens | AdminKeyDialog |
 | Shows a My Campsites tab for campsite owners | OwnerCampsitesActivity |
 
@@ -108,7 +108,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Shows each reservation's status, including ones rejected by the owner | Reservation |
 | Lets the entrant cancel an active reservation after a confirmation dialog | ReservationController |
 
-## NotificationsActivity
+## NotificationsScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the entrant's notifications, newest first (won, lost, reserved, cancelled, owner messages) | NotificationController |
@@ -260,12 +260,12 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 ## ManageCampsiteActivity
 | Responsibility | Collaborators |
 | -------- | -------- |
-| Displays the campsite's name, city, and province | OwnerCampsiteController, Campsite |
-| Shows a lottery status badge to reflect the state of the campsite's lottery | OwnerLotteryController, Lottery |
-| Shows the number of active reservations  | OwnerReservationController|
-| Opens the campsite's reservations (active, past, and cancelled) when reservations is tapped | OwnerReservationsActivity |
+| Displays the selected campsite's name, city, and province | OwnerCampsiteController, Campsite |
+| Displays the campsite's lottery status using a reusable badge | StatusBadge, Lottery |
+| Displays the number of active reservations  | OwnerReservationController|
 | Displays the number of entrants in the lottery | OwnerLotteryController|
-| Opens the lottery’s waitlist when waitlist is tapped | WaitlistActivity |
+| Opens the reservations when reservations is tapped | OwnerReservationController
+| Opens the lottery’s waitlist when waitlist is tapped | WaitlistScreen |
 | Opens the notifications screen when Sent Notifications is tapped | SentNotificationsActivity |
 | Opens the campsite’s QR code when QR Code is tapped | CampsiteQRCodeActivity |
 
@@ -298,14 +298,14 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Returns to campsite details after list lottery button is pressed | OwnerLotteryController, OwnerCampsiteDetailsActivity |
 | Opens in edit mode for an existing lottery until registration closes|  |
 
-## WaitlistActivity
+## WaitlistScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
-| Displays the campsite's name | OwnerLotteryController |
-| Displays the lottery status badge reflecting lottery's status | OwnerLotteryController, Lottery |
-| Shows the number of entrants that have joined the waitlist and waitlist capacity (if specified) | OwnerLotteryController, Lottery |
+| Displays the campsite's name | Campsite |
+| Displays the lottery status using a reusable badge | StatusBadge, OwnerLotteryController, Lottery |
+| Displays the number of entrants and waitlist capacity | OwnerLotteryController, Lottery |
 | Displays the date the winners are drawn | OwnerLotteryController, Lottery |
-| Displays the entrants as a scrollable list | OwnerLotteryController|
+| Displays the entrants as a scrollable list | OwnerLotteryController |
 | Shows each entrant's initials, name, and waitlist join date | WaitlistEntry, User, OwnerLotteryController |
 | Lets the owner notify the entrants with the notify entrants button | NotifyEntrantsActivity |
 
@@ -566,4 +566,19 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Delete the profile | UserRepository, ImageService |
 | Save the notification opt-out setting | User|
 | Show the app policy and guidelines | |
+
+# StatusBadge
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Displays a status label inside a rounded badge | 
+| Accepts status text and display customization |
+| Make status labels look consistent throughout the app | None
+
+# ConfirmDialog
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Displays a confirmation message and dialog title |
+| Provides Confirm and Cancel actions |
+| Calls the selected action when the user presses Confirm or Cancel |
+
 
