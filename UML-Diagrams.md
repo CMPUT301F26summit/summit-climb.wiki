@@ -29,13 +29,13 @@ Down below are our UML diagrams for our classes (subject to change) [2026-11-05]
 ## Screens
 
 ### My Lotteries Screen
-<img width="4040" height="1712" alt="image" src="https://github.com/user-attachments/assets/923a7706-ff48-4803-a649-76560f53dfcb" />
+<img width="4040" alt="image" src="https://github.com/user-attachments/assets/923a7706-ff48-4803-a649-76560f53dfcb" />
 
 ### Reservations Activity
-<img width="4880" height="1992" alt="image" src="https://github.com/user-attachments/assets/7bcee29a-52ce-45a6-bde4-db03eed008e9" />
+<img width="4880" alt="image" src="https://github.com/user-attachments/assets/7bcee29a-52ce-45a6-bde4-db03eed008e9" />
 
 ### My Reservations Screen
-<img width="4196" height="1712" alt="image" src="https://github.com/user-attachments/assets/ddca4c03-03ae-4bfd-a361-710a7ad9c4e0" />
+<img width="4196" alt="image" src="https://github.com/user-attachments/assets/ddca4c03-03ae-4bfd-a361-710a7ad9c4e0" />
 
 ## Owner Campsite Screens 
 
