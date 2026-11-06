@@ -55,6 +55,7 @@ Down below are our UML diagrams for our classes (subject to change) [2026-11-05]
 <img width="2312" height="1860" alt="UML" src="https://github.com/user-attachments/assets/24738a5c-c28c-4784-adfa-45dc5f3dfbdc" />
  
 ## Owner Reservation Management – UML Class Diagram
-[UML Saba 3.pdf](https://github.com/user-attachments/files/34501844/UML.Saba.3.pdf)
+<img width="1063" height="755" alt="image" src="https://github.com/user-attachments/assets/60ad2904-f3d7-413f-b8aa-1c4baed835d2" />
+
 
 
