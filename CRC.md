@@ -529,12 +529,12 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Connects to the Firestore notifications collection | |
-| Saves new notification records to Firestore | Notifications |
-| Maintains a local observable list of notifications retrieved from Firestore | Notifications |
-| Retrieves notifications for a specific recipient, ordered newest first | Notifications |
-| Retrieves notifications sent by a specific user, ordered newest first | Notifications |
+| Saves new notification records to Firestore | Notification |
+| Maintains a local observable list of notifications retrieved from Firestore | Notification |
+| Retrieves notifications for a specific recipient, ordered newest first | Notification |
+| Retrieves notifications sent by a specific user, ordered newest first | Notification |
 | Listens for real-time changes to a user's notifications, including additions, modifications, and removals | Notifications| 
-| Updates a notification's read status in Firestore | Notifications | 
+| Updates a notification's read status in Firestore | Notification | 
 
 # Lottery 
 | Responsibility | Collaborators |
