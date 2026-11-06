@@ -150,8 +150,8 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 ## NotificationController
 | Responsibility | Collaborators |
 | -------- | -------- |
-| Provides the current user's notifications, newest first | NotificationRepository |
-| Listens for new notifications in real time and updates the screen | NotificationRepository |
+| Retrieves the current user's notifications, newest first | NotificationRepository |
+| Observes notification updates and makes them available to the screen | NotificationRepository |
 | Marks a notification as read | Notification, NotificationRepository |
 
 ## ImageService
