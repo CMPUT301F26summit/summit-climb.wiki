@@ -60,7 +60,7 @@ Down below are our UML diagrams for our classes (subject to change) [2026-11-05]
 ## UML for (Notifications, ManageCampsiteScreen, WaitlistScreen, ConfirmDialog, StatusBadge)
 <img width="1822" height="1527" alt="Notifications WaitlistUML drawio (2)" src="https://github.com/user-attachments/assets/b8112ebf-b0a7-4df8-958d-a13c7d45cf41" />
 
-@@ UML for QR Codes
+## UML for (feature/qr-code, feature/qr-screen)
 <img width="515" height="456" alt="image" src="https://github.com/user-attachments/assets/89a816fa-8df6-4b31-b6d7-a9c9c8b72c67" />
 
 
