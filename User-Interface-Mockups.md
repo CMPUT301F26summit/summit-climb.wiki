@@ -11,6 +11,8 @@
 <img width="734" height="667" alt="admin_ss-4" src="https://github.com/user-attachments/assets/42a24b65-d2ce-4242-9229-87a0f4896b96" />
 
 # User Screens: 
+<img width="434" height="371" alt="image" src="https://github.com/user-attachments/assets/2b6019a4-0926-460e-a9a4-86617cc2bb38" />
+
 <img width="937" height="461" alt="image" src="https://github.com/user-attachments/assets/89093ac1-8be1-4839-b20d-62d2322f54ec" />
 <img width="933" height="369" alt="image" src="https://github.com/user-attachments/assets/4f6e5d5f-9514-424b-a09a-f7898fe41454" />
 <img width="649" height="504" alt="image" src="https://github.com/user-attachments/assets/ccdf765f-174d-46e0-9007-846f140fe507" />
