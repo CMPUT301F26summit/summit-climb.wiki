@@ -1,4 +1,5 @@
 Down below are our UML diagrams for our classes (subject to change) [2026-11-05]
+If the image is not clear, please open it in new tab or download it.
 
 ## Models
 
