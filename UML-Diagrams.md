@@ -49,5 +49,6 @@ Down below are our UML diagrams for our classes (subject to change) [2026-11-05]
 <img width="668" height="513" alt="ownerReg" src="https://github.com/user-attachments/assets/5af33dc1-068c-4286-aad4-302b61b3dafe" />
 
 ## Owner Campsite Details
+<img width="649" height="611" alt="image" src="https://github.com/user-attachments/assets/90d616ac-249a-4069-9106-765471edca65" />
 
 
