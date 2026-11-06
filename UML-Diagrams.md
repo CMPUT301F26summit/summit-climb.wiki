@@ -1,5 +1,4 @@
 Down below are our UML diagrams for our classes (subject to change) [2026-11-05]
-If the image is not clear, please open it in new tab or download it.
 
 ## Models
 
@@ -57,6 +56,10 @@ If the image is not clear, please open it in new tab or download it.
  
 ## Owner Reservation Management – UML Class Diagram [Owner Reservation Management UML.pdf](https://github.com/user-attachments/files/34501917/Owner.Reservation.Management.UML.pdf)
 <img width="1100" height="755" alt="image" src="https://github.com/user-attachments/assets/60ad2904-f3d7-413f-b8aa-1c4baed835d2" />
+
+## UML for (Notifications, ManageCampsiteScreen, WaitlistScreen, ConfirmDialog, StatusBadge)
+<img width="1822" height="1527" alt="Notifications WaitlistUML drawio (2)" src="https://github.com/user-attachments/assets/b8112ebf-b0a7-4df8-958d-a13c7d45cf41" />
+
 
 
 
