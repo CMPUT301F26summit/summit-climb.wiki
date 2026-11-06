@@ -209,6 +209,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Gets a user's notifications newest first, and listens for new ones | Notification |
 | Marks a notification as read | Notification |
 | Gets all notifications and messages, searched by user or campsite and filtered by date | Notification, AdminController |
+| **Future Implementation:** The repository's notification data will be used as part of the future push-notification process. FCM integration is planned for the final checkpoint. | Firebase Cloud Messaging (FCM) |
 
 # Campsite Owners
 
@@ -522,6 +523,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Is not delivered if the recipient has turned off notifications | User |
 | Can be listed in full, or only owner-to-entrant messages, for admin review | NotificationRepository |
 | Knows which campsite and which lottery or reservation it is about | Campsite
+| **Future Implementation:** The notification data will support Android push notifications through Firebase Cloud Messaging (FCM), planned for the final checkpoint. | Firebase Cloud Messaging (planned) |
 
 # Lottery 
 | Responsibility | Collaborators |
