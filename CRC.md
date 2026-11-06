@@ -525,6 +525,17 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Knows which campsite and which lottery or reservation it is about | Campsite
 | **Future Implementation:** The notification data will support Android push notifications through Firebase Cloud Messaging (FCM), planned for the final checkpoint. | Firebase Cloud Messaging (planned) |
 
+# FirestoreNotificationRepository
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Connects to the Firestore notifications collection | |
+| Saves new notification records to Firestore | Notifications |
+| Maintains a local observable list of notifications retrieved from Firestore | Notifications |
+| Retrieves notifications for a specific recipient, ordered newest first | Notifications |
+| Retrieves notifications sent by a specific user, ordered newest first | Notifications |
+| Listens for real-time changes to a user's notifications, including additions, modifications, and removals | Notifications| 
+| Updates a notification's read status in Firestore | Notifications | 
+
 # Lottery 
 | Responsibility | Collaborators |
 | -------- | -------- |
