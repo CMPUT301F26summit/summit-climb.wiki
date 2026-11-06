@@ -64,4 +64,6 @@ Down below are our UML diagrams for our classes (subject to change) [2026-11-05]
 <img width="515" height="456" alt="image" src="https://github.com/user-attachments/assets/89a816fa-8df6-4b31-b6d7-a9c9c8b72c67" />
 
 
+## UML for (profile controller)
+<img width="850" height="630" alt="image" src="https://github.com/user-attachments/assets/5bb2cf8a-feae-4c41-92f3-4fc40e1d5d19" />
 
