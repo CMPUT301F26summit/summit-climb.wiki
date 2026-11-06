@@ -37,4 +37,17 @@ Down below are our UML diagrams for our classes (subject to change) [2026-11-05]
 ### My Reservations Screen
 <img width="3568" alt="image" src="https://github.com/user-attachments/assets/1c6d1f83-a36c-4fe3-a98a-8b2a8c823a10" />
 
+## Owner Campsite Screens 
+
+### Owner Campsite List
+<img width="680" height="438" alt="ownerCampsites" src="https://github.com/user-attachments/assets/541546f2-2e47-4892-9723-08d5d2c941fd" />
+
+### Owner Edit Campsite 
+<img width="661" height="629" alt="OwnerEdit" src="https://github.com/user-attachments/assets/15b8764e-0544-4f54-b975-bd501c75b938" />
+
+### Owner Register Campsite 
+<img width="668" height="513" alt="ownerReg" src="https://github.com/user-attachments/assets/5af33dc1-068c-4286-aad4-302b61b3dafe" />
+
+## Owner Campsite Details
+
 
