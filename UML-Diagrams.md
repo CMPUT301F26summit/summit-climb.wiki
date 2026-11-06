@@ -29,10 +29,12 @@ Down below are our UML diagrams for our classes (subject to change) [2026-11-05]
 ## Screens
 
 ### My Lotteries Screen
-
+<img width="3752" alt="image" src="https://github.com/user-attachments/assets/1452ea4f-4427-4df2-a2f1-e541f58f2c2c" />
 
 ### Reservations Activity
-
+<img width="4192" alt="image" src="https://github.com/user-attachments/assets/7369166e-a007-4b29-b7e6-e7be42b84f20" />
 
 ### My Reservations Screen
+<img width="3568" alt="image" src="https://github.com/user-attachments/assets/1c6d1f83-a36c-4fe3-a98a-8b2a8c823a10" />
+
 
