@@ -232,7 +232,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Displays an availability calendar with booked dates highlighted | OwnerReservationController |
 | Opens the campsite editing screen when edit button is pressed | EditCampsiteActivity |
 | Opens the lottery setup screen when lottery button is pressed | CreateLotteryActivity |
-| Opens the management options screen when manage button is pressed | ManageCampsiteActivity|
+| Opens the management options screen when manage button is pressed | ManageCampsiteScreen|
 
 ## RegisterCampsiteActivity
 | Responsibility | Collaborators |
@@ -258,7 +258,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Returns to campsite details after changes are saved | OwnerCampsiteDetailsActivity |
 
 
-## ManageCampsiteActivity
+## ManageCampsiteScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the selected campsite's name, city, and province | OwnerCampsiteController, Campsite |
@@ -316,7 +316,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Displays the number of notification recipients | OwnerLotteryController|
 | Lets the owner enter a notification title and message | OwnerNotificationController |
 | Lets the owner send the notification with notify button | OwnerNotificationController |
-| Returns to the waitlist when notification is sent or is dismissed | WaitlistActivity |
+| Returns to the waitlist when notification is sent or is dismissed | WaitlistScreen |
 
 ## SentNotificationsActivity
 | Responsibility | Collaborators |
