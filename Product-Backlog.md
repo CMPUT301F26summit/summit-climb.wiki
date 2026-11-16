@@ -38,8 +38,8 @@ Update [2026-11-16] Bolded items are new requirements
 | US 01.11.01 | I want to see the app policy and guidelines. | low | 4 |
 | US 01.12.01 | I want to view campsite details by scanning the promotional QR code. | High | 8 |
 | US 01.13.01 | I want to give a rating for a campsite. | medium | 5 |
-**| US 01.13.02 | As an entrant, I want to post a review for a campsite | medium | 6 |**
-**| US 01.14.01 | As an entrant, I want to message the campsite owner for a reservation that I have. | medium | 7 |**
+| US 01.13.02 |$`\color{red}{\text{As an entrant, I want to post a review for a campsite}}`$ | medium | 6 |
+| US 01.14.01 | $`\color{red}{\text{As an entrant, I want to message the campsite owner for a reservation that I have.}}`$ | medium | 7 |
 
 ## Campsite Owner
 | User Story Code | User Story Decription | Risk Level | Story Points |
@@ -57,7 +57,7 @@ Update [2026-11-16] Bolded items are new requirements
 | US 02.04.05 | As a campsite owner, I want to set the number of lottery winners. | low | 3 |
 | US 02.04.06 | As a campsite owner, I want to update my campsite lottery listing. | low | 4 |
 | US 02.04.07 | As a campsite owner, I want to optionally set a capacity for my lottery waitlist. | medium | 5 |
-**| US 02.04.08 | As a campsite owner, I want be able to list multiple campsites with other campsite owners in a lottery for a certain period | medium | 6 |**
+| US 02.04.08 | $`\color{red}{\text{As a campsite owner, I want be able to list multiple campsites with other campsite owners in a lottery for a certain period}}`$ | medium | 6 |
 | US 02.05.01 | As a campsite owner, I want the system to automatically draw winners after the registration period ends. | medium | 5 |
 | US 02.06.01 | As a campsite owner, I want to view the currently booked dates for my campsite. | medium | 5 |
 | US 02.07.01 | As a campsite owner, I want to view a list of active reservations. | low | 4 |
@@ -80,9 +80,9 @@ Update [2026-11-16] Bolded items are new requirements
 | US 03.06.01 | As an admin, I want to browse uploaded images so I can remove them if necessary.| medium | 5 |
 | US 03.07.01 | As an admin, I want to remove campsite owners that violate app policy.| medium | 5 |
 | US 03.08.01 | As an admin, I want to review logs of all notifications.| medium | 5 |
-**| US 03.09.01 | As an admin, I want to remove campsite ratings that violate app policy. | medium | 5 |**
-**| US 03.10.01 | As an admin, I want to remove campsite reviews that violate app policy | medium | 5 |**
-| US 03.11.01 | As an admin, I should be able to be a campsite owner and/or entrant with my admin profile.| medium | 7 |
+| US 03.09.01 | $`\color{red}{\text{As an admin, I want to remove campsite ratings that violate app policy.}}`$ | medium | 5 |
+| US 03.10.01 | As an admin, I want to remove campsite reviews that violate app policy | medium | 5 |
+| US 03.11.01 |$`\color{red}{\text{As an admin, I want to remove campsite reviews that violate app policy}}`$ | medium | 7 |
 | US 03.12.01 | As an admin, I want to review logs of all messages from campsite owners to entrants who reserved their campsite.| medium | 6 |
 
 ## WOW - Use cases
