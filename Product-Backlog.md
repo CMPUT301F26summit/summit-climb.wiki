@@ -32,7 +32,7 @@ Update [2026-11-16] Bolded items are new requirements
 | US 01.07.02 | I want to receive confirmation of my campsite cancellation by notification or downloadable CSV. | medium | 6 |
 | US 01.07.03 | I want to update my personal information, such as name, email, and phone number, on my profile. | low | 4 |
 | US 01.08.01 | I want to delete my profile. | medium | 5 |
-| **US 01.08.02** | As an entrant, I want to add, update, or remove my profile image | medium | 5 |
+| **_US 01.08.02_** | As an entrant, I want to add, update, or remove my profile image | medium | 5 |
 | US 01.09.01 | I want to be identified by my device, so that I do not have to use a username and password.| medium | 5 | 
 | US 01.10.01 | I want to opt out of receiving notifications. | low | 4 |
 | US 01.11.01 | I want to see the app policy and guidelines. | low | 4 |
