@@ -6,7 +6,7 @@ We have assigned each user story based on risk-level (low-high), and our story p
 
 You can find our completed/in progress user stories here: [Click Here!](https://github.com/orgs/CMPUT301F26summit/projects/4)
 
-Update [2026-11-16] Bolded items are new requirements 
+**Update [2026-11-16] new requirements are bolded in $`\color{red}{\text{red}}`$.  **
 
 ***
 ## User
