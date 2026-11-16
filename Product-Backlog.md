@@ -5,6 +5,9 @@ This page contains all the user stories planned to be added to "Summit" app. Imp
 We have assigned each user story based on risk-level (low-high), and our story points based on a scale from 1-10, based on complexity. This backlog is not final - expect the story points and risk levels to change as the project continues.
 
 You can find our completed/in progress user stories here: [Click Here!](https://github.com/orgs/CMPUT301F26summit/projects/4)
+
+Update [2026-11-16] Bolded items are new requirements 
+
 ***
 ## User
 | User Story Code | User Story Decription | Risk Level | Story Points |
@@ -29,11 +32,14 @@ You can find our completed/in progress user stories here: [Click Here!](https://
 | US 01.07.02 | I want to receive confirmation of my campsite cancellation by notification or downloadable CSV. | medium | 6 |
 | US 01.07.03 | I want to update my personal information, such as name, email, and phone number, on my profile. | low | 4 |
 | US 01.08.01 | I want to delete my profile. | medium | 5 |
+**| US 01.08.02 | As an entrant, I want to add, update, or remove my profile image | medium | 5 |**
 | US 01.09.01 | I want to be identified by my device, so that I do not have to use a username and password.| medium | 5 | 
 | US 01.10.01 | I want to opt out of receiving notifications. | low | 4 |
 | US 01.11.01 | I want to see the app policy and guidelines. | low | 4 |
 | US 01.12.01 | I want to view campsite details by scanning the promotional QR code. | High | 8 |
 | US 01.13.01 | I want to give a rating for a campsite. | medium | 5 |
+**| US 01.13.02 | As an entrant, I want to post a review for a campsite | medium | 6 |**
+**| US 01.14.01 | As an entrant, I want to message the campsite owner for a reservation that I have. | medium | 7 |**
 
 ## Campsite Owner
 | User Story Code | User Story Decription | Risk Level | Story Points |
@@ -51,6 +57,7 @@ You can find our completed/in progress user stories here: [Click Here!](https://
 | US 02.04.05 | As a campsite owner, I want to set the number of lottery winners. | low | 3 |
 | US 02.04.06 | As a campsite owner, I want to update my campsite lottery listing. | low | 4 |
 | US 02.04.07 | As a campsite owner, I want to optionally set a capacity for my lottery waitlist. | medium | 5 |
+**| US 02.04.08 | As a campsite owner, I want be able to list multiple campsites with other campsite owners in a lottery for a certain period | medium | 6 |**
 | US 02.05.01 | As a campsite owner, I want the system to automatically draw winners after the registration period ends. | medium | 5 |
 | US 02.06.01 | As a campsite owner, I want to view the currently booked dates for my campsite. | medium | 5 |
 | US 02.07.01 | As a campsite owner, I want to view a list of active reservations. | low | 4 |
@@ -73,6 +80,8 @@ You can find our completed/in progress user stories here: [Click Here!](https://
 | US 03.06.01 | As an admin, I want to browse uploaded images so I can remove them if necessary.| medium | 5 |
 | US 03.07.01 | As an admin, I want to remove campsite owners that violate app policy.| medium | 5 |
 | US 03.08.01 | As an admin, I want to review logs of all notifications.| medium | 5 |
+**| US 03.09.01 | As an admin, I want to remove campsite ratings that violate app policy. | medium | 5 |**
+**| US 03.10.01 | As an admin, I want to remove campsite reviews that violate app policy | medium | 5 |**
 | US 03.11.01 | As an admin, I should be able to be a campsite owner and/or entrant with my admin profile.| medium | 7 |
 | US 03.12.01 | As an admin, I want to review logs of all messages from campsite owners to entrants who reserved their campsite.| medium | 6 |
 
