@@ -81,8 +81,8 @@ Update [2026-11-16] Bolded items are new requirements
 | US 03.07.01 | As an admin, I want to remove campsite owners that violate app policy.| medium | 5 |
 | US 03.08.01 | As an admin, I want to review logs of all notifications.| medium | 5 |
 | US 03.09.01 | $`\color{red}{\text{As an admin, I want to remove campsite ratings that violate app policy.}}`$ | medium | 5 |
-| US 03.10.01 | As an admin, I want to remove campsite reviews that violate app policy | medium | 5 |
-| US 03.11.01 |$`\color{red}{\text{As an admin, I want to remove campsite reviews that violate app policy}}`$ | medium | 7 |
+| US 03.10.01 |  $`\color{red}{\text{As an admin, I want to remove campsite reviews that violate app policy}}`$ | medium | 5 |
+| US 03.11.01 | As an admin, I should be able to be a campsite owner and/or entrant with my admin profile. | medium | 7 |
 | US 03.12.01 | As an admin, I want to review logs of all messages from campsite owners to entrants who reserved their campsite.| medium | 6 |
 
 ## WOW - Use cases
