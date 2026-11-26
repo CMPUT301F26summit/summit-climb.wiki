@@ -88,5 +88,5 @@ You can find our completed/in progress user stories here: [Click Here!](https://
 
 ## WOW - Use cases
  User Story Description | Risk Level | Story Points |
-| :--- | :--- | :---: | :---: |
+| :--- | :---: | :---: |
 | As an Admin, I can review campsites before listed and Approve or Decline pending listings | Medium | 6 |
