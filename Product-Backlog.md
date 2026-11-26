@@ -86,6 +86,6 @@ You can find our completed/in progress user stories here: [Click Here!](https://
 | US 03.12.01 | As an admin, I want to review logs of all messages from campsite owners to entrants who reserved their campsite.| medium | 6 |
 
 ## WOW - Use cases
-| User Story Code | User Story Decription | Risk Level | Story Points |
+ User Story Decription | Risk Level | Story Points |
 | :--- | :--- | :---: | :---: |
-| US 02.12.01 | As a campsite owner, I want to message a user who is reserving my campsite. | high | 9 |
+| As an Admin, I can review campsites before listed and Approve or Decline pending listings | Medium| 6|
