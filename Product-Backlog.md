@@ -8,6 +8,7 @@ You can find our completed/in progress user stories here: [Click Here!](https://
 
 **Update [2026-11-16] new requirements are bolded in $`\color{red}{\text{red}}`$.**
 
+**Update [2026-11-26] updated WOW Factor (Approved by TA)**
 ***
 ## User
 | User Story Code | User Story Decription | Risk Level | Story Points |
