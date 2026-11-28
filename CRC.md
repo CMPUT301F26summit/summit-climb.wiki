@@ -22,7 +22,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Knows its map location | LocationService |
 | Knows which dates are available and which are already booked | Reservation |
 | Knows its currently active lottery, if any | Lottery |
-| Checks whether it matches a filter of location, date range, and number of guests | LocationService |
+| Checks whether it matches a filter of location, date range, and number of guests | CampsiteSearchController|
 | Recalculates its average rating when a rating is added or changed | Rating |
 | Knows its listing status (pending, approved, hidden, rejected) and its admin notes |  |
 
@@ -55,10 +55,10 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 ## MainActivity
 | Responsibility | Collaborators |
 | -------- | -------- |
-| On app launch, identifies the user by device and loads,creates or blocks based on their profile | ProfileController |
-| Provides bottom navigation: Browse, My Lotteries, Reservations, Notifications, Profile | CampsiteListActivity, MyLotteriesActivity, MyReservationsActivity, NotificationsScreen, ProfileActivity |
-| Asks admin users for the admin key before opening the admin screens | AdminKeyDialog |
-| Shows a My Campsites tab for campsite owners | OwnerCampsitesActivity |
+| On app launch, identifies the user by device and loads, creates or blocks based on their profile | ProfileController, UserRepository |
+| Provides bottom navigation: Browse, My Lotteries, Reservations, My Campsites, Profile | AppNavigation, Routes, Appbottombar |
+| Verifies Admin status before opening the admin screens | Admin |
+| Shows a My Campsites tab for campsite owners | OwnerCampsites |
 
 ## CampsiteListActivity
 | Responsibility | Collaborators |
@@ -67,17 +67,15 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Displays filter options for location, date range, and number of guests | CampsiteSearchController |
 | Displays the matching campsites as a scrollable list | CampsiteSearchController |
 | Shows each campsite's name, location, maximum occupancy, and rating | Campsite |
-| Opens the details screen when a campsite is tapped | CampsiteDetailsActivity |
-| Opens the QR scanner when the scan button is tapped | QRScannerActivity |
+| Opens the details screen when a campsite is tapped | CampsiteDetailssScreen|
+| Opens the QR scanner when the scan button is tapped | CampsiteListScreen |
 
 ## CampsiteDetailsActivity
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays full campsite details: images, description, amenities, price, rules, policy | CampsiteSearchController, Campsite |
-| Displays the campsite location on a map | LocationService |
 | Shows the active lottery's dates, or 'No active lottery' | Lottery |
 | Shows a Join/Leave Lottery button depending on the user's status | EntrantLotteryController |
-| Lets the entrant give a 1–5 star rating | CampsiteSearchController |
 
 ## QRScannerActivity
 | Responsibility | Collaborators |
@@ -86,14 +84,14 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Opens the details screen for the campsite in the code | CampsiteDetailsActivity |
 | Shows an error if the code is invalid or the campsite no longer exists | CampsiteSearchController |
 
-## MyLotteriesActivity
+## MyLotteriesScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the lotteries the entrant has joined, with status: waiting, won, or lost | EntrantLotteryController |
-| For a won lottery, shows Reserve and Decline buttons | ReservationActivity, EntrantLotteryController |
+| For a won lottery, shows Reserve and Decline buttons | ReservationsScreen, EntrantLotteryController |
 | Asks for confirmation before declining | EntrantLotteryController |
 
-## ReservationActivity
+## ReservationScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | If the lottery has several campsites, lets the entrant choose one | ReservationController |
@@ -101,20 +99,22 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Displays the campsite rules and policy with a required 'I have read' checkbox | Campsite |
 | Confirms the reservation and shows success, or 'dates no longer available' | ReservationController |
 
-## MyReservationsActivity
+## MyReservationsScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the entrant's reservations in Active and Past tabs | ReservationController |
 | Shows each reservation's status, including ones rejected by the owner | Reservation |
 | Lets the entrant cancel an active reservation after a confirmation dialog | ReservationController |
-
+m
 ## NotificationsScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the entrant's notifications, newest first (won, lost, reserved, cancelled, owner messages) | NotificationController |
-| Opens the related lottery or reservation when a notification is tapped | MyLotteriesActivity, MyReservationsActivity |
+| Opens the related lottery or reservation when a notification is tapped | MyLotteriesScreen, MyReservationsScreen |
+| Lets the entrant submit a rating and review | CampsiteSearchController, Rating |
 
-## ProfileActivity
+
+## ProfileScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the user's name, email, phone, and profile image | ProfileController |
@@ -179,6 +179,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Gets one campsite by its ID | Campsite |
 | Queries campsites by keyword, location, date, and number of guests & only returns APPROVED campsites | Campsite |
 | Saves a rating and updates the campsite's average rating in one transaction | Rating, Campsite |
+| Removes ratings and reviews when a campsite is removed | Rating |
 | Gets all campsites, searched by keyword and filtered by listing status; updates listing status and admin notes; deletes a campsite | Campsite, AdminController |
 
 ## LotteryRepository
@@ -205,24 +206,24 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Connects to the 'notifications' collection in Firestore |  |
-| Saves a notification for a recipient | Notification |
+| Saves a notification for a recipient after checking the recipient's notification opt-out setting | Notification, User |
 | Gets a user's notifications newest first, and listens for new ones | Notification |
 | Marks a notification as read | Notification |
 | Gets all notifications and messages, searched by user or campsite and filtered by date | Notification, AdminController |
-| **Future Implementation:** The repository's notification data will be used as part of the future push-notification process. FCM integration is planned for the final checkpoint. | Firebase Cloud Messaging (FCM) |
+| Supports Android push notifications through Firebase Cloud Messaging (FCM) using the notifications records stored in Firestore | Firebase Cloud Messaging (FCM), sendPushNotification Cloud Function |
 
 # Campsite Owners
 
-## OwnerCampsitesActivity
+## OwnerCampsites
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the owner's campsites as a scrollable list | OwnerCampsiteController |
 | Displays each campsite's name, location, rating, capacity, cost | Campsite, OwnerCampsiteController |
 | Shows a lottery status badge to reflect lottery's state | Campsite, Lottery, OwnerCampsiteController |
-| Opens the campsite registration screen when add button is pressed | RegisterCampsiteActivity |
-| Opens the campsite's details when a campsite is tapped | OwnerCampsiteDetailsActivity |
+| Opens the campsite registration screen when add button is pressed | OwnerRegisterCampsite |
+| Opens the campsite's details when a campsite is tapped | OwnerCampsiteDetails |
 
-## OwnerCampsiteDetailsActivity
+## OwnerCampsiteDetails
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Shows campsite details: description, location, amenities, price, rating and availability | OwnerCampsiteController, Campsite |
@@ -230,11 +231,11 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Shows a lottery status badge to reflect the state of the campsite's lottery | OwnerLotteryController, Lottery |
 | Displays the active lottery's dates and waitlist size | OwnerLotteryController, Lottery |
 | Displays an availability calendar with booked dates highlighted | OwnerReservationController |
-| Opens the campsite editing screen when edit button is pressed | EditCampsiteActivity |
-| Opens the lottery setup screen when lottery button is pressed | CreateLotteryActivity |
+| Opens the campsite editing screen when edit button is pressed | OwnerEditCampsite |
+| Opens the lottery setup screen when lottery button is pressed | CreateLotteryScreen |
 | Opens the management options screen when manage button is pressed | ManageCampsiteScreen|
 
-## RegisterCampsiteActivity
+## OwnerRegisterCampsite
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Allows the owner to add an optional promotional photo of the campsite | OwnerCampsiteController |
@@ -242,8 +243,6 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Allows the owner to set the price per night | OwnerCampsiteController |
 | Allows the owner to set the maximum occupancy | OwnerCampsiteController |
 | Allows the owner to select the available amenities | OwnerCampsiteController |
-| Displays the map location with a pin and a move pin button | LocationService |
-| Lets the owner move the pin to set the campsite location | LocationService |
 | Lets the owner add tags | OwnerCampsiteController |
 | Lets the owner enter the rules and policies | OwnerCampsiteController |
 | Registers the campsite when the register button is pressed | OwnerCampsiteController |
@@ -252,10 +251,8 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Allows the owner to edit campsite details including name, location, price per night, max occupancy, description, amenities, tags, and rules and policies | OwnerCampsiteController, Campsite |
-| Displays the map location with a pin and a move pin button | Location Service|
-| Lets the owner move the pin to change campsite location | LocationService |
 | Saves the changes when the save button is pressed | OwnerCampsiteController |
-| Returns to campsite details after changes are saved | OwnerCampsiteDetailsActivity |
+| Returns to campsite details after changes are saved | OwnerCampsiteDetails |
 
 
 ## ManageCampsiteScreen
@@ -267,10 +264,10 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Displays the number of entrants in the lottery | OwnerLotteryController|
 | Opens the reservations when reservations is tapped | OwnerReservationController
 | Opens the lottery’s waitlist when waitlist is tapped | WaitlistScreen |
-| Opens the notifications screen when Sent Notifications is tapped | SentNotificationsActivity |
-| Opens the campsite’s QR code when QR Code is tapped | CampsiteQRCodeActivity |
+| Opens the  sent notifications screen when Sent Notifications is tapped | SentNotificationsScreen |
+| Opens the campsite’s QR code when QR Code is tapped | ManageQRCodeScreen|
 
-## CampsiteQRCodeActivity 
+## ManageQRCodeScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the campsite’s QR code | OwnerCampsiteController, QRCodeService |
@@ -286,7 +283,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Shares a QR code image through the device's share options | |
 | Reads a scanned QR code and returns the campsite ID | Campsite |
 
-## CreateLotteryActivity
+## CreateLotteryScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays a scrollable list of lottery information | OwnerLotteryController, Campsite, Lottery |
@@ -296,7 +293,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Allows a campsite owner to set the max number of winners per campsite | OwnerLotteryController|
 | Allows campsite owners to limit waitlist and set max entrants | OwnerLotteryController|
 | Displays a message that winners are drawn automatically and waitlist entrants are notified | OwnerLotteryController, Lottery |
-| Returns to campsite details after list lottery button is pressed | OwnerLotteryController, OwnerCampsiteDetailsActivity |
+| Returns to campsite details after list lottery button is pressed | OwnerLotteryController, OwnerCampsiteDetails|
 | Opens in edit mode for an existing lottery until registration closes|  |
 
 ## WaitlistScreen
@@ -308,9 +305,9 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Displays the date the winners are drawn | OwnerLotteryController, Lottery |
 | Displays the entrants as a scrollable list | OwnerLotteryController |
 | Shows each entrant's initials, name, and waitlist join date | WaitlistEntry, User, OwnerLotteryController |
-| Lets the owner notify the entrants with the notify entrants button | NotifyEntrantsActivity |
+| Provides the owner with a notify entrants button for the waitlist | OwnerNotificationController |
 
-## NotifyEntrantsActivity
+## SentNotificationsScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the number of notification recipients | OwnerLotteryController|
@@ -326,7 +323,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Displays each notification’s title, a preview of its message, and the date it was sent | OwnerNotificationController, Notification |
 | Displays the number of entrants that each notification was sent to | OwnerNotificationController |
 
-## OwnerReservationsActivity
+## OwnerReservationsScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the campsite's name and the number of active reservations | OwnerReservationController, Campsite |
@@ -334,7 +331,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Shows the reservations as a scrollable list | OwnerReservationController |
 | Shows each entrant's initials, name, dates, length of stay, and number of guests | Reservation, User, OwnerReservationController |
 | Displays a badge for cancelled reservations: "Rejected by you" or "Cancelled by guest" | OwnerReservationController, Reservation  |
-| Opens a reservation's details when it is tapped | OwnerReservationDetailsActivity |
+| Opens a reservation's details when it is tapped | OwnerReservationDetailsScreen |
 | Allows campsite owner to reject an active reservation with the reject button | RejectReservationDialog |
 | Displays a confirmation after a rejection and moves reservation to cancelled tab | OwnerReservationController |
 
@@ -347,15 +344,15 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Closes without changes when cancel button is tapped | OwnerReservationsActivity, OwnerReservationDetailsActivity |
 | Returns to the previous reservations screen once reservation is rejected | OwnerReservationsActivity, OwnerReservationDetailsActivity |
 
-## OwnerReservationDetailsActivity
+## OwnerReservationDetailsScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the campsite's name | OwnerReservationController, Campsite |
 | Displays the entrant's initials, name, and reservation status badge | OwnerReservationController, Reservation, User |
 | Displays reservation information: dates, length of stay, number of guests, total price | OwnerReservationController, Reservation, Campsite |
 | Shows whether the entrant accepted the campsite rules | OwnerReservationController, Reservation |
-| Opens conversation with entrant when message button is pressed | OwnerMessageActivity|
-| Lets the owner reject the reservation with the reject button | RejectReservationDialog |
+| Opens conversation with entrant when message button is pressed | ConversationScreen |
+| Lets the owner reject the reservation with the reject button | OwnerReservationController, |
 
 ## OwnerMessageActivity
 | Responsibility | Collaborators |
@@ -410,7 +407,6 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Validates that campsite information is filled in and follows the correct format | Campsite, LocationService |
 | Saves edits to an owner's campsite | Campsite, CampsiteRepository |
 | Replaces campsite's promotional image | ImageService, Campsite |
-| Updates campsite map location | LocationService, Campsite |
 | Registers a new campsite | Campsite, CampsiteRepository |
 | Provides the owner’s campsites as a list with name, location, rating, capacity, cost, and lottery status | Campsite, CampsiteRepository, Lottery, LotteryRepository |
 | Provides the campsite’s QR code image, name, and ID | Campsite, QRCodeService |
@@ -434,24 +430,17 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Provides all profiles, searched by name or email and filtered by status (active, deactivated) | UserRepository |
 | Deactivates or reactivates an account indefinitely | User, UserRepository|
 | Marks a profile as flagged | User, UserRepository |
-| Removes a campsite and cleans up its lotteries, waitlist entries, reservations, and images | CampsiteRepository, LotteryRepository, ReservationRepository, ImageService |
+| Removes a campsite and cleans up its lotteries, waitlist entries, reservations, and images | CampsiteRepository, LotteryRepository, ReservationRepository, ImageService, Rating |
 | Removes a profile or campsite owner, along with their campsites | UserRepository, CampsiteRepository |
 | Provides all uploaded images (filtered by campsites, profiles, or all) and removes an image | ImageService, Campsite, User |
 | Provides all notifications, and only owner-to-entrant messages when filtered | Notification, NotificationRepository |
 | Lets an admin use the app as an owner or entrant | User |
 | Changes a campsite’s lottery status, saves admin notes, and activates or cancels a booking | Lottery, LotteryRepository, Campsite, CampsiteRepository, ReservationRepository |
 
-## AdminKeyDialog
-| Responsibility | Collaborators |
-| -------- | -------- |
-| Pops up after an admin enters their username and password, and asks for the admin key | MainActivity |
-| Checks the key and opens the admin home screen if it is correct | AdminController, AdminDashboardActivity |
-| Shows an error if the key is wrong | AdminController |
-
 ## AdminDashboardActivity
 | Responsibility | Collaborators |
 | -------- | -------- |
-| Shows the admin home screen with links to browse campsites, profiles, images, and reviews| AdminCampsitesActivity, AdminProfilesActivity, AdminImagesActivity, AdminMessagesActivity and AdminNotificationsActivity|
+| Shows the admin home screen with links to browse campsites, profiles, images, notifications, messages and reviews | AdminCampsitesScreen, AdminProfilesScreen, AdminLogsScreen |
 | Only opens if the current user is an admin | AdminController |
 | Lets the admin switch to acting as an entrant or campsite owner with the same profile | MainActivity, AdminController |
 
@@ -472,17 +461,17 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Has a campsite actions dropdown: lottery status, remove campsite, and owner profile details | AdminController |
 | Shows the lottery status and lets the admin change it (open, upcoming, closed) | AdminController |
 | Asks for confirmation in a popup before removing the campsite | AdminController |
-| Opens the owner's profile when profile details is chosen | AdminProfileDetailsActivity |
+| Opens the owner's profile when profile details is chosen | AdminProfileDetailsScreen |
 
-## AdminProfilesActivity
+## AdminProfilesScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays entrant and campsite owner profiles as a scrollable list | AdminController |
 | Has a search bar for name or email | AdminController |
 | Has a filter for status (active or deactivated) | AdminController |
-| Opens a profile's admin details when tapped | AdminProfileDetailsActivity |
+| Opens a profile's admin details when tapped | AdminProfileDetailsScreen |
 
-## AdminProfileDetailsActivity
+## AdminProfileDetailsScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays personal info, member status, and whether the profile is flagged | AdminController |
@@ -490,6 +479,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Asks for confirmation in a popup before deactivating an account indefinitely | AdminController |
 | Has a bookings dropdown that shows the user's bookings and lets the admin activate or deactivate one | AdminController |
 | Has a listings button that shows the owner's campsites | AdminCampsitesActivity |
+| Provides admin actions for managing the profile | AdminController |
 
 ## AdminImagesActivity
 | Responsibility | Collaborators |
