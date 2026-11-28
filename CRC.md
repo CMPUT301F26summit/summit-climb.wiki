@@ -19,7 +19,6 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Knows its name, location, maximum occupancy, and average rating (summary info) |  |
 | Knows its description, amenities, tags, price, promo image, rules, and cancellation policy |  |
 | Knows its owner | User |
-| Knows its map location | LocationService |
 | Knows which dates are available and which are already booked | Reservation |
 | Knows its currently active lottery, if any | Lottery |
 | Checks whether it matches a filter of location, date range, and number of guests | CampsiteSearchController|
@@ -50,7 +49,10 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | -------- | -------- |
 | Knows the entrant, the campsite, and the star value | User, Campsite |
 | Validates that the value is a whole number from 1 to 5 |  |
-| Ensures one rating per entrant per campsite (a new rating replaces the old one) | CampsiteRepository |
+| Ensures one rating per reservation ID | ReservationRepository |
+| Knows the entrant, the campsite, and the review text | User, Campsite |
+| Stores the review associated with a campsite rating | Campsite |
+| Allows a review to be displayed in the campsite details screen | Campsite, CampsiteRepository
 
 ## MainActivity
 | Responsibility | Collaborators |
@@ -76,6 +78,12 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Displays full campsite details: images, description, amenities, price, rules, policy | CampsiteSearchController, Campsite |
 | Shows the active lottery's dates, or 'No active lottery' | Lottery |
 | Shows a Join/Leave Lottery button depending on the user's status | EntrantLotteryController |
+
+## CampsiteForm
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Displays reusable campsite information fields | Campsite, OwnerCampsiteController |
+| Provides entered campsite details to the calling screen | OwnerRegisterCampsite, OwnerEditCampsite | 
 
 ## CampsiteDialogs
 | Responsibility | Collaborators |
@@ -193,6 +201,14 @@ m
 | Updates an entry's result (WON, LOST, DECLINED, RESERVED) | WaitlistEntry |
 | Updates a lottery's status; removes all lotteries and waitlist entries for a campsite | Lottery, WaitlistEntry, AdminController |
 
+## FirestoreLotteryRepository 
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Connects to the lotteries collection and its entries subcollection in Firestore | Lottery, WaitlistEntry |
+| Retrieves lotteries and their campsite information | Lottery, Campsite |
+| Adds and removes waitlist entries | WaitlistEntry |
+| Retrieves entries for a lottery or user and updates entry results | WaitlistEntry |
+
 ## ReservationRepository
 | Responsibility | Collaborators |
 | -------- | -------- |
@@ -201,6 +217,14 @@ m
 | Gets a user's reservations, split into active and past | Reservation |
 | Sets a reservation to CANCELLED and frees its dates | Reservation, Campsite |
 | Gets reservations for a campsite or user; updates a reservation's status; removes all reservations for a campsite | Reservation, AdminController |
+
+## FirestoreReservationRepository
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Connects to the reservations collection in Firestore | Reservation | 
+| Saves reservations and checks that the selected dates are still available | Reservation, Campsite |
+| Retrieves reservations for a user or campsite | Reservation | 
+| Updates reservation status and removes reservations for a campsite | Reservation | 
 
 ## NotificationRepository
 | Responsibility | Collaborators |
@@ -307,10 +331,10 @@ m
 | Shows each entrant's initials, name, and waitlist join date | WaitlistEntry, User, OwnerLotteryController |
 | Provides the owner with a notify entrants button for the waitlist | OwnerNotificationController |
 
-## SentNotificationsScreen
+## WaitlistScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
-| Displays the number of notification recipients | OwnerLotteryController|
+| Displays the number of notification recipients | OwnerLotteryController |
 | Lets the owner enter a notification title and message | OwnerNotificationController |
 | Lets the owner send the notification with notify button | OwnerNotificationController |
 | Returns to the waitlist when notification is sent or is dismissed | WaitlistScreen |
@@ -404,7 +428,7 @@ m
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Checks that the current user owns a campsite before accessing campsite information| Campsite, User |
-| Validates that campsite information is filled in and follows the correct format | Campsite, LocationService |
+| Validates that campsite information is filled in and follows the correct format | Campsite |
 | Saves edits to an owner's campsite | Campsite, CampsiteRepository |
 | Replaces campsite's promotional image | ImageService, Campsite |
 | Registers a new campsite | Campsite, CampsiteRepository |
@@ -437,6 +461,7 @@ m
 | Lets an admin use the app as an owner or entrant | User |
 | Changes a campsite’s lottery status, saves admin notes, and activates or cancels a booking | Lottery, LotteryRepository, Campsite, CampsiteRepository, ReservationRepository |
 
+
 ## AdminDashboardScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
@@ -463,13 +488,6 @@ m
 | Asks for confirmation in a popup before removing the campsite | AdminController |
 | Opens the owner's profile when profile details is chosen | AdminProfileDetailsScreen |
 
-## AdminProfilesScreen
-| Responsibility | Collaborators |
-| -------- | -------- |
-| Displays entrant and campsite owner profiles as a scrollable list | AdminController |
-| Has a search bar for name or email | AdminController |
-| Has a filter for status (active or deactivated) | AdminController |
-| Opens a profile's admin details when tapped | AdminProfileDetailsScreen |
 
 ## AdminProfileDetailsScreen
 | Responsibility | Collaborators |
@@ -495,7 +513,13 @@ m
 | Has a filter for users or campsites | AdminController |
 | Opens one notification to show the notification sent, the user, and the campsite they won | AdminController |
 
-# Notifications
+## AdminNotificationDetailsScreen
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Displays the details of a selected notification | AdminController, Notification |
+| Shows the notification's recipient and related campsite information | Notification, Campsite |
+
+# Notification
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Knows who sent it, who receives it, what it says, and when it was sent | User |
@@ -515,7 +539,7 @@ m
 | Maintains a local observable list of notifications retrieved from Firestore | Notification |
 | Retrieves notifications for a specific recipient, ordered newest first | Notification |
 | Retrieves notifications sent by a specific user, ordered newest first | Notification |
-| Listens for real-time changes to a user's notifications, including additions, modifications, and removals | Notifications| 
+| Listens for real-time changes to a user's notifications, including additions, modifications, and removals | Notification | 
 | Updates a notification's read status in Firestore | Notification | 
 
 # Lottery 
@@ -534,20 +558,11 @@ m
 | Be closed or removed when its campsite or owner is removed | AdminController, CampsiteRepository |
 | Knows its status (open, upcoming, closed), which an admin can change | AdminController |
 
-# LocationService
-| Responsibility | Collaborators |
-| -------- | -------- |
-| Attach a map location to a campsite | Campsite |
-| Show a campsite’s location on a map | Campsite |
-| Check whether a campsite is within a search area or radius | CampsiteSearchController |
-| Calculate distance between two points | Campsite |
-| Converts a moved pin position to an address | |
-
 # CampsiteSearchController
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Search campsites | CampsiteRepository|
-| Filter by location, date, and number of guests | CampsiteRepository, LocationService |
+| Filter by location, date, and number of guests | CampsiteRepository |
 | Provide the filtered list with summary info including name, location, maximum occupancy, and rating | Campsite |
 | Provide campsite details, including from a scanned QR code | Campsite, QRCodeService |
 | Save a rating for a campsite | Campsite, CampsiteRepository |
@@ -575,5 +590,68 @@ m
 | Displays a confirmation message and dialog title |
 | Provides Confirm and Cancel actions |
 | Calls the selected action when the user presses Confirm or Cancel |
+
+# MessagesScreen
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Displays the user's conversations or messages | ConversationController, MessageRepository |
+| Opens a selected conversation | ConversationScreen |
+
+# ConversationController 
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Loads the message for a conversation | Notification, AdminController|
+| Sends a message and updates the conversation | AdminController | 
+| Observes conversation changes and read status | AdminController |
+
+# AdminConversationDetailsScreen 
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Displays a selected conversation for admin review | AdminController, ConversationController |
+| Shows conversation messages and participant information | AdminController, User |
+| Returns to the admin logs or conversation list | AdminLogsScreen |
+
+# AdminManageProfiles
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Displays entrant and campsite owner profiles as a scrollable list | AdminController |
+| Has a search bar for name or email | AdminController |
+| Has a filter for status (active or deactivated) | AdminController |
+| Opens a profile's admin details when tapped | AdminProfileDetailsScreen |
+| Allows an admin to review profile details and account status | AdminProfileDetailsScreen, User |
+| Provides available profile-management actions | AdminController |
+
+# FcmTokenManager 
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Retrieves and manages the device Firebase Cloud Messaging token | Firebase Messaging, UserRepository |
+| Registers or updates the token for the signed-in user | User, UserRepository |
+| Keeps the user notification token available for push notifications | MyFirebaseMessagingService | 
+
+# MyFirebaseMessagingService 
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Receives Firebase Cloud Messaging push messages | FcmTokenManager, Notification |
+| Handles incoming notifications | Notification |
+| Displays a system notification when a push message is received | Notification | 
+
+
+
+
+
+# HomeScreen 
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Displays the app landing screen | MainActivity |
+| Provides the entry point into the main app experience | AppNavigation |
+
+# AvailabilityCalendar
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Displays campsite availability and booked dates in a calendar | Campsite, Reservation |
+| Allows date selection where the calling screen supports reservations | ReservationScreen, ReservationController |
+
+
+
 
 
