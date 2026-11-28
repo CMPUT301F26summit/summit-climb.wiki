@@ -60,7 +60,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Verifies Admin status before opening the admin screens | Admin |
 | Shows a My Campsites tab for campsite owners | OwnerCampsites |
 
-## CampsiteListActivity
+## CampsiteListScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays a search bar for campsite name or keywords | CampsiteSearchController |
@@ -70,22 +70,22 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Opens the details screen when a campsite is tapped | CampsiteDetailssScreen|
 | Opens the QR scanner when the scan button is tapped | CampsiteListScreen |
 
-## CampsiteDetailsActivity
+## CampsiteDetailsScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays full campsite details: images, description, amenities, price, rules, policy | CampsiteSearchController, Campsite |
 | Shows the active lottery's dates, or 'No active lottery' | Lottery |
 | Shows a Join/Leave Lottery button depending on the user's status | EntrantLotteryController |
 
-## QRScannerActivity
+## CampsiteDialogs
 | Responsibility | Collaborators |
 | -------- | -------- |
-| Opens the camera and scans a promotional QR code | QRCodeService |
-| Opens the details screen for the campsite in the code | CampsiteDetailsActivity |
+| Lets a user choose to open the details screen for the campsite in the code | CampsiteDetailsScreen |
 | Shows an error if the code is invalid or the campsite no longer exists | CampsiteSearchController |
+| Lets a user choose to save the QR code in their gallery | ImageService | 
 
 ## MyLotteriesScreen
-| Responsibility | Collaborators |
+| Responsibility | Collaborators | 
 | -------- | -------- |
 | Displays the lotteries the entrant has joined, with status: waiting, won, or lost | EntrantLotteryController |
 | For a won lottery, shows Reserve and Decline buttons | ReservationsScreen, EntrantLotteryController |
@@ -247,7 +247,7 @@ m
 | Lets the owner enter the rules and policies | OwnerCampsiteController |
 | Registers the campsite when the register button is pressed | OwnerCampsiteController |
 
-## EditCampsiteActivity
+## OwnerEditCampsite
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Allows the owner to edit campsite details including name, location, price per night, max occupancy, description, amenities, tags, and rules and policies | OwnerCampsiteController, Campsite |
@@ -315,7 +315,7 @@ m
 | Lets the owner send the notification with notify button | OwnerNotificationController |
 | Returns to the waitlist when notification is sent or is dismissed | WaitlistScreen |
 
-## SentNotificationsActivity
+## SentNotificationsScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the campsite's name | OwnerCampsiteController, Campsite |
@@ -341,8 +341,8 @@ m
 | Displays the entrant's name and reservation dates | OwnerReservationController, Reservation |
 | Displays a warning that the guest will be notified and the dates will open up again | OwnerReservationController |
 | Lets the owner confirm the rejection with the reject button | OwnerReservationController |
-| Closes without changes when cancel button is tapped | OwnerReservationsActivity, OwnerReservationDetailsActivity |
-| Returns to the previous reservations screen once reservation is rejected | OwnerReservationsActivity, OwnerReservationDetailsActivity |
+| Closes without changes when cancel button is tapped | OwnerReservationsScreen, OwnerReservationDetailsScreen |
+| Returns to the previous reservations screen once reservation is rejected | OwnerReservationsScreen, OwnerReservationDetailsScreen |
 
 ## OwnerReservationDetailsScreen
 | Responsibility | Collaborators |
@@ -354,11 +354,11 @@ m
 | Opens conversation with entrant when message button is pressed | ConversationScreen |
 | Lets the owner reject the reservation with the reject button | OwnerReservationController, |
 
-## OwnerMessageActivity
+## ConversationScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays entrant's name | OwnerNotificationController, User |
-| Displays the campsite's name and reservation dates | OwnerNotificationController, Reservation, Campsite |
+| Displays the campsite's name | OwnerNotificationController, Campsite |
 | Displays the conversation as a scrollable list with oldest messages first | OwnerNotificationController, Notification |
 | Shows each message's timestamp | OwnerNotificationController, Notification |
 | Shows whether a message was read | OwnerNotificationController, Notification |
@@ -437,23 +437,23 @@ m
 | Lets an admin use the app as an owner or entrant | User |
 | Changes a campsite’s lottery status, saves admin notes, and activates or cancels a booking | Lottery, LotteryRepository, Campsite, CampsiteRepository, ReservationRepository |
 
-## AdminDashboardActivity
+## AdminDashboardScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Shows the admin home screen with links to browse campsites, profiles, images, notifications, messages and reviews | AdminCampsitesScreen, AdminProfilesScreen, AdminLogsScreen |
 | Only opens if the current user is an admin | AdminController |
 | Lets the admin switch to acting as an entrant or campsite owner with the same profile | MainActivity, AdminController |
 
-## AdminCampsitesActivity
+## AdminCampsitesScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays all campsites as a scrollable list | AdminController |
-| Opens a campsite’s admin details when tapped | AdminCampsiteDetailsActivity |
+| Opens a campsite’s admin details when tapped | AdminCampsitesScreen |
 | Lets the admin view, approve, or reject a listing | AdminController |
 | Has a search bar for listing names or keywords | AdminController |
 | Has buttons to show pending, approved, hidden, or rejected listings | AdminController |
 
-## AdminCampsiteDetailsActivity
+## AdminCampsiteDetailsScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays the campsite's admin notes and upcoming bookings | AdminController |
@@ -478,27 +478,19 @@ m
 | Has an account status dropdown: deactivate the profile, reactivate it, or remove a campsite owner profile | AdminController |
 | Asks for confirmation in a popup before deactivating an account indefinitely | AdminController |
 | Has a bookings dropdown that shows the user's bookings and lets the admin activate or deactivate one | AdminController |
-| Has a listings button that shows the owner's campsites | AdminCampsitesActivity |
+| Has a listings button that shows the owner's campsites | AdminCampsitesScreen |
 | Provides admin actions for managing the profile | AdminController |
 
-## AdminImagesActivity
+## AdminLogsScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays all uploaded images (campsite or profile) and who each belongs to | AdminController, ImageService |
-| Lets the admin remove an image with the bin button after a confirmation popup| AdminController |
+| Lets the admin remove an image with the bin button after a confirmation popup | AdminController |
 | Has filters for campsite images, profile images, or all | AdminController |
-
-## AdminMessagesActivity
-| Responsibility | Collaborators |
-| -------- | -------- |
 | Displays owner-to-entrant messages as a list | AdminController |
 | Has a search bar for users or campsites, and a filter for date and campsite | AdminController |
 | Opens one conversation | AdminController |
-| Opens the owner's or entrant's profile from a message | AdminProfileDetailsActivity |
-
-## AdminNotificationsActivity
-| Responsibility | Collaborators |
-| -------- | -------- |
+| Opens the owner's or entrant's profile from a message | AdminProfileDetailsScreen |
 | Displays the log of all notifications as a list | AdminController |
 | Has a filter for users or campsites | AdminController |
 | Opens one notification to show the notification sent, the user, and the campsite they won | AdminController |
