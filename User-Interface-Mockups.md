@@ -9,6 +9,6 @@
 
 
 # User Screens: 
-<img width="8763" alt="User stories (1)" src="https://github.com/user-attachments/assets/14668e4f-69b6-4a03-bd25-69d5b3c644d3" />
+<img width="8763" alt="User stories" src="https://github.com/user-attachments/assets/99ac6233-a48c-4fdf-98c3-74375895d7dc" />
 
 
