@@ -9,7 +9,8 @@
 
 
 # User Screens: 
-<img width="8763" alt="Frame 27" src="https://github.com/user-attachments/assets/7d1b89dd-c610-494f-adea-07a48f8b5942" />
+<img width="8763" height="4823" alt="Usermockups" src="https://github.com/user-attachments/assets/fe5c4ef7-9a17-4180-b55c-004edb0d2b9f" />
+
 
 
 
