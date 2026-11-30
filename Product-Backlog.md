@@ -30,7 +30,7 @@ You can find our completed/in progress user stories here: [Click Here!](https://
 | US 01.06.01 | I want to view a list of my active reservations. | low | 3 |
 | US 01.06.02 | I want to view a list of my past reservations. | low | 3 |
 | US 01.07.01 | I want to cancel my campsite reservation. | low | 3 |
-| US 01.07.02 | I want to receive confirmation of my campsite cancellation by notification or downloadable CSV. | medium | 6 |
+| US 01.07.02 | I want to receive confirmation of my campsite cancellation by notification | medium | 6 |
 | US 01.07.03 | I want to update my personal information, such as name, email, and phone number, on my profile. | low | 4 |
 | US 01.08.01 | I want to delete my profile. | medium | 5 |
 | US 01.08.02 | $`\color{red}{\text{As an entrant, I want to add, update, or remove my profile image}}`$  | medium | 5 |
