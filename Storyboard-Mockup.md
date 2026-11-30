@@ -1,14 +1,15 @@
 # Campsite Owner Storyboard: 
-<img width="8580"  alt="Campsite owner story board" src="https://github.com/user-attachments/assets/19545d89-f9a6-4065-bc1c-b477ed739d34" />
+<img width="8580" alt="Campsite owner story board" src="https://github.com/user-attachments/assets/12eff247-e89a-47b8-8a73-c64f67306fa5" />
 
 ***
 
 # Entrant Storyboard: 
-<img width="7945"  alt="Entrant Story board" src="https://github.com/user-attachments/assets/e8773906-a8b0-4178-a6b0-fd53def240ed" />
+<img width="7945" alt="Entrant Story board" src="https://github.com/user-attachments/assets/45b00899-d870-49fc-9fe8-e28175015073" />
 
 ***
 
 # Admin Storyboard: 
-<img width="6371"  alt="Admin story board" src="https://github.com/user-attachments/assets/b50ac20e-a12e-4d82-aa5a-2e92c09a1e50" />
+<img width="6371" alt="Admin story board" src="https://github.com/user-attachments/assets/619589b7-7860-4881-be2e-b49c001ce893" />
+
 
 
