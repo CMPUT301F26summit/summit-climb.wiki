@@ -8,7 +8,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Responsibility | Collaborators |
 | -------- | -------- |
 | Displays a search bar for campsite name or keywords | CampsiteSearchController |
-| Displays filter options for location, date range, and number of guests | CampsiteSearchController |
+| Displays filter options for location, date range, number of guests, and tagging | CampsiteSearchController |
 | Displays the matching campsites as a scrollable list | CampsiteSearchController |
 | Shows each campsite's name, location, maximum occupancy, and rating | Campsite |
 | Opens the details screen when a campsite is tapped | CampsiteDetailssScreen|
