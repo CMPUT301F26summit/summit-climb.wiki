@@ -17,7 +17,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 ## CampsiteDetailsScreen
 | Responsibility | Collaborators |
 | -------- | -------- |
-| Displays full campsite details: images, description, amenities, price, rules, policy | CampsiteSearchController, Campsite |
+| Displays full campsite details: images, description, location, amenities, price, rules, policy | CampsiteSearchController, Campsite |
 | Shows the active lottery's dates, or 'No active lottery' | Lottery |
 | Shows a Join/Leave Lottery button depending on the user's status | EntrantLotteryController |
 
@@ -153,7 +153,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 ## OwnerEditCampsite
 | Responsibility | Collaborators |
 | -------- | -------- |
-| Allows the owner to edit campsite details including name, location, price per night, max occupancy, description, amenities, tags, and rules and policies | OwnerCampsiteController, Campsite |
+| Allows the owner to edit campsite details including name, location, price per night, max occupancy, description, location, amenities, tags, and rules and policies | OwnerCampsiteController, Campsite |
 | Saves the changes when the save button is pressed | OwnerCampsiteController |
 | Returns to campsite details after changes are saved | OwnerCampsiteDetails |
 
@@ -302,6 +302,26 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Provides details of each campsite including description, location, amenities, price, rating, and promotional image | Campsite, CampsiteRepository |
 
 # Admin
+
+## Admin
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Stores user information needed for the admin to review profiles | User |
+| Stores the user's account status (active or deactivated) | User |
+| Stores the number of reservations and campsite listings belonging to the user | Reservation, Campsite |
+| Stores whether the profile has been flagged and the reasons why | AdminFlagging |
+| Provides profile information for display in the admin profile list | AdminManageProfiles, AdminProfileDetailsScreen |
+
+## AdminFlagging
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Checks all user profiles for missing name, email, or phone number | AdminProfilesRepository, User |
+| Checks all campsite listings for missing images, location, price, or available dates | CampsiteRepository, Campsite |
+| Identifies users and campsites that should be flagged, skipping those already flagged | User, Campsite |
+| Saves the flagged status of users and campsites | AdminProfilesRepository, CampsiteRepository |
+| Provides reasons explaining why a user or campsite was flagged | User, Campsite |
+| Reports the number of newly flagged users and campsites after each check | |
+| Handles errors when loading users or campsites or saving flags | AdminProfilesRepository, CampsiteRepository |
 
 ## AdminDashboardScreen
 | Responsibility | Collaborators |
