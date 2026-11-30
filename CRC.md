@@ -303,6 +303,18 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Stores whether the profile has been flagged and the reasons why | AdminFlagging |
 | Provides profile information for display in the admin profile list | AdminManageProfiles, AdminProfileDetailsScreen |
 
+## AdminProfilesRepository
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Loads and monitors all user profiles | FirebaseFirestore |
+| Loads users for admin flagging | User, AdminFlagging |
+| Counts each user's reservations and campsite listings | |
+| Activates, deactivates, and flags user accounts | FirebaseFirestore, User |
+| Loads a user's reservations and campsite listings | FirebaseFirestore, AdminBookingView, AdminCampsiteView |
+| Converts Firestore documents into admin views | AdminManageProfiles, AdminCampsiteScreen, AdminLogsScreen |
+| Stops live updates and handles Firestore errors | FirebaseFirestore |
+
+
 ## AdminFlagging
 | Responsibility | Collaborators |
 | -------- | -------- |
