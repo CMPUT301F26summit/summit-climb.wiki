@@ -2,7 +2,7 @@ Down below are our UML diagrams for our classes (subject to change) [2026-11-05]
 
 # Final checkpoint UMLs
 ## Backend
-<img width="3275" height="3389" alt="Backend" src="https://github.com/user-attachments/assets/999613ed-831c-4a7e-ba74-702f3125b24d" />
+<img width="3275" height="3389" alt="Backend (1)" src="https://github.com/user-attachments/assets/924db875-29cd-4c1e-b977-4f0d07b8419a" />
 
 ## UI
 <img width="4996" height="2442" alt="UI" src="https://github.com/user-attachments/assets/bd69a570-5373-4f78-9b10-02d133f3630b" />
