@@ -221,17 +221,8 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Shows each entrant's initials, name, dates, length of stay, and number of guests | Reservation, User, OwnerReservationController |
 | Displays a badge for cancelled reservations: "Rejected by you" or "Cancelled by guest" | OwnerReservationController, Reservation  |
 | Opens a reservation's details when it is tapped | OwnerReservationDetailsScreen |
-| Allows campsite owner to reject an active reservation with the reject button | RejectReservationDialog |
+| Allows campsite owner to reject an active reservation with the reject button | ConfirmDialog |
 | Displays a confirmation after a rejection and moves reservation to cancelled tab | OwnerReservationController |
-
-## RejectReservationDialog
-| Responsibility | Collaborators |
-| -------- | -------- |
-| Displays the entrant's name and reservation dates | OwnerReservationController, Reservation |
-| Displays a warning that the guest will be notified and the dates will open up again | OwnerReservationController |
-| Lets the owner confirm the rejection with the reject button | OwnerReservationController |
-| Closes without changes when cancel button is tapped | OwnerReservationsScreen, OwnerReservationDetailsScreen |
-| Returns to the previous reservations screen once reservation is rejected | OwnerReservationsScreen, OwnerReservationDetailsScreen |
 
 ## OwnerReservationDetailsScreen
 | Responsibility | Collaborators |
