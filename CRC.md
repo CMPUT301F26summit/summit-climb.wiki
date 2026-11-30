@@ -573,6 +573,17 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Listens for real-time changes to a user's notifications, including additions, modifications, and removals | Notification |
 | Updates a notification's read status in Firestore | Notification |
 
+## MessageRepository
+| Responsibility | Collaborators |
+| -------- | -------- |
+| Sends and stores private messages | FirebaseFirestore, Notification |
+| Sends notifications for new messages | NotificationRepository |
+| Retrieves and monitors conversation messages | FirebaseFirestore, Notification |
+| Retrieves all messages for a user or admin | FirebaseFirestore, Notification |
+| Combines, removes duplicates, and sorts messages | Notification |
+| Stops listeners and handles errors | FirebaseFirestore |
+
+
 ## CampsiteSearchController
 | Responsibility | Collaborators |
 | -------- | -------- |
