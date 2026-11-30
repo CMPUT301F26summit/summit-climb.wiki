@@ -310,7 +310,7 @@ You can find our google spreadsheet version here: [Click Here!](https://docs.goo
 | Loads users for admin flagging | User, AdminFlagging |
 | Counts each user's reservations and campsite listings | |
 | Activates, deactivates, and flags user accounts | FirebaseFirestore, User |
-| Loads a user's reservations and campsite listings | FirebaseFirestore, AdminBookingView, AdminCampsiteView |
+| Loads a user's reservations and campsite listings | FirebaseFirestore, AdminManageProfiles, AdminCampsitesScreen |
 | Converts Firestore documents into admin views | AdminManageProfiles, AdminCampsiteScreen, AdminLogsScreen |
 | Stops live updates and handles Firestore errors | FirebaseFirestore |
 
